@@ -234,7 +234,7 @@ function send() {
   ];
   if (ig) lines.push("Instagram: " + (ig.startsWith("@") ? ig : "@" + ig));
   if (notes) lines.push("Notes: " + notes.replace(/\n+/g, " "));
-  const url = "https://wa.me/" + String(C.whatsapp).replace(/\D/g, "") + "?text=" + encodeURIComponent(lines.join("\n"));
+  const url = "https://api.whatsapp.com/send?phone=" + String(C.whatsapp).replace(/\D/g, "") + "&text=" + encodeURIComponent(lines.join("\n"));
   $("form").style.display = "none"; $("bar").style.display = "none"; $("done").style.display = "block";
   window.scrollTo(0, 0);
   location.href = url;

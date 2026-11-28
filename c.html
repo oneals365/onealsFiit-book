@@ -77,11 +77,11 @@ const replyTo = (q.get("n") || "12462591572").replace(/\D/g, "");
 const askPay = q.get("y") === "1";
 function paidLink(method) {
   const lines = ["💳 I've paid by " + method, title, when + ", " + at, "Ref: " + ref];
-  return "https://wa.me/" + replyTo + "?text=" + encodeURIComponent(lines.join("\n"));
+  return "https://api.whatsapp.com/send?phone=" + replyTo + "&text=" + encodeURIComponent(lines.join("\n"));
 }
 function replyLink(yes) {
   const lines = [yes ? "✅ I'll be there" : "❌ Can't make it", title, when + ", " + at, "Ref: " + ref];
-  return "https://wa.me/" + replyTo + "?text=" + encodeURIComponent(lines.join("\n"));
+  return "https://api.whatsapp.com/send?phone=" + replyTo + "&text=" + encodeURIComponent(lines.join("\n"));
 }
 let when = "", at = "";
 const from = toUtc(start);
