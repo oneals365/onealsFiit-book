@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#080808">
+<title>Ripped 2 Shredz</title>
+<link rel="stylesheet" href="styles.css">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Ripped 2 Shredz">
+<meta name="format-detection" content="telephone=no">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="icon" href="assets/icon-192.png">
+<link rel="manifest" href="manifest.json">
+</head>
+<body>
+<div id="app">
+  <header class="topbar">
+    <div style="display:flex;align-items:center;gap:8px"><img class="logo" src="assets/onealsfiit_logo.png" alt="Ripped 2 Shredz"><span style="font-size:10px;color:#aaa;font-weight:800">v114 iPhone</span></div>
+    <div class="mode-wrap">
+      <button id="modeBtn" class="mode-btn">Trainer Mode</button>
+      <img class="avatar" src="assets/trainer.webp" alt="Trainer">
+    </div>
+  </header>
+
+  <main id="screen"></main>
+
+  <nav id="nav" class="bottom-nav"></nav>
+</div>
+
+<div id="toast" class="toast" aria-live="polite"></div>
+<script>window.R2S_IOS={googleClientId:""};window.R2S_SCRIPTS=["media.js?v=111", "gymlib-data.js?v=111", "app_v65.js?v=111", "gymlib.js?v=111", "sections.js?v=111", "wger.js?v=111", "simple.js?v=111", "look.js?v=111", "profile.js?v=111", "sync.js?v=111", "privacy.js?v=111", "appts.js?v=111", "picker.js?v=111", "contacts.js?v=111", "programs.js?v=111", "ai.js?v=114", "calsync.js?v=111", "ios-late.js?v=1"];</script>
+<script src="ios.js?v=1"></script>
+<script>if('serviceWorker' in navigator)addEventListener('load',function(){navigator.serviceWorker.register('sw.js')});</script>
+</body>
+</html>
