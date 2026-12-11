@@ -1,4 +1,4 @@
-// Ripped 2 Shredz 116.0 "colour" layer. O'Neal: the screens only used 3 solid colours and looked boring.
+// Ripped 2 Shredz 116.0 (117.0: icon badges are circles) "colour" layer. O'Neal: the screens only used 3 solid colours and looked boring.
 // Adds gradients, a colour per section/card/menu row, coloured icon badges and headers, and depth (shadows, glows),
 // in the spirit of the colourful v4 app icon. Loaded last; it only adds CSS classes/variables, never changes data.
 // The coach's own accent (--primary: red ONEALS FIIT, CHRIS TRAINS, gold RAMO) stays the main colour.
@@ -59,7 +59,7 @@ const css=document.createElement('style');css.id='r2sColorCss';css.textContent=`
 :root[data-colorful] .sx-tile:not(.main){background:linear-gradient(150deg,color-mix(in srgb,var(--c) 30%,#15151c) 0%,#14141a 70%)!important;border:1px solid color-mix(in srgb,var(--c) 40%,transparent)!important;box-shadow:0 10px 24px color-mix(in srgb,var(--c) 18%,rgba(0,0,0,.4))!important}
 :root[data-colorful][data-theme="light"] .sx-tile:not(.main){background:linear-gradient(150deg,color-mix(in srgb,var(--c) 18%,#fff) 0%,#fff 75%)!important;color:#111!important}
 :root[data-colorful] .sx-tile.main{background:linear-gradient(135deg,var(--primary,#e20d17) 0%,color-mix(in srgb,var(--primary,#e20d17) 50%,#ff8a1f) 100%)!important;box-shadow:0 12px 28px color-mix(in srgb,var(--primary,#e20d17) 45%,transparent)!important}
-:root[data-colorful] .sx-tile i,:root[data-colorful] .sx-row>i{display:grid!important;place-items:center;width:42px!important;height:42px;border-radius:14px;font-size:22px!important;flex:0 0 42px;font-weight:900;
+:root[data-colorful] .sx-tile i,:root[data-colorful] .sx-row>i{display:grid!important;place-items:center;width:44px!important;height:44px;border-radius:50%;font-size:22px!important;flex:0 0 44px;line-height:1;font-weight:900;
  background:linear-gradient(145deg,color-mix(in srgb,var(--c) 30%,#fff),color-mix(in srgb,var(--c) 62%,#fff));box-shadow:0 6px 14px color-mix(in srgb,var(--c) 38%,transparent),inset 0 1px 0 rgba(255,255,255,.6),inset 0 -2px 0 color-mix(in srgb,var(--c) 40%,transparent);color:color-mix(in srgb,var(--c) 75%,#000)!important}
 :root[data-colorful] .sx-tile.main i{background:rgba(255,255,255,.22);box-shadow:inset 0 1px 0 rgba(255,255,255,.35)}
 :root[data-colorful] .sx-tile small{color:color-mix(in srgb,var(--c) 30%,#d8d8e0)!important}
@@ -99,6 +99,7 @@ const css=document.createElement('style');css.id='r2sColorCss';css.textContent=`
 :root[data-colorful] #secBar button[data-sec]{background:linear-gradient(150deg,color-mix(in srgb,var(--sc) 32%,#16161d),#121218)!important;border:1px solid color-mix(in srgb,var(--sc) 55%,transparent)!important;color:color-mix(in srgb,var(--sc) 35%,#fff)!important}
 :root[data-colorful] #secBar button.rc-on{background:linear-gradient(135deg,var(--sc),color-mix(in srgb,var(--sc) 55%,#ff8a1f))!important;color:#fff!important;border-color:transparent!important;box-shadow:0 8px 22px color-mix(in srgb,var(--sc) 45%,transparent)}
 :root[data-colorful][data-theme="light"] #secBar button[data-sec]:not(.rc-on){background:linear-gradient(150deg,color-mix(in srgb,var(--sc) 14%,#fff),#fff)!important;color:color-mix(in srgb,var(--sc) 80%,#000)!important}
+:root[data-colorful] .sx-bell{border-radius:50%!important;width:48px;height:48px;min-width:48px;min-height:48px;padding:0;display:grid;place-items:center}
 .rc-strip{height:10px;border-radius:6px;margin-top:10px;background:linear-gradient(90deg,#ff3b4e,#ff8a1f,#ffc21a,#8bdc2e,#22d07a,#14c8c0,#2fa8ff,#4d6bff,#9b5cff,#ff4fa3)}
 `;
 document.head.appendChild(css);applyFlag();
