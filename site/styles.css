@@ -1,0 +1,131 @@
+/* Option A, after the Ferrari DESIGN.md: near-black canvas, one red (Oneals Fiit red in place of Rosso Corsa)
+   for buttons and numbers only, square uppercase buttons, medium-weight display type, photo-led, hairline rows,
+   one light band. Phone font throughout. */
+:root{--canvas:#181818;--card:#303030;--ink:#fff;--body:#969696;--muted:#8f8f8f;--red:#e31b23;--red2:#b01e0a;--light:#fff;--lsoft:#f7f7f7;--lhair:#d2d2d2}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;font-size:15px;line-height:1.5;color:var(--ink);background:var(--canvas)}
+img,video{max-width:100%;display:block}
+a{color:inherit}
+h1,h2,h3{margin:0;font-weight:500}
+p{margin:0 0 14px}
+.wrap{max-width:1280px;margin:0 auto;padding:0 48px}
+.logo .for-light{display:none}
+.logo img{height:30px;width:auto}
+
+h1{font-size:clamp(48px,7vw,80px);line-height:1.05;letter-spacing:-.02em}
+h1 span{color:var(--red)}
+h2{font-size:clamp(28px,3.4vw,36px);line-height:1.2;letter-spacing:-.01em}
+.display{font-size:clamp(36px,5vw,56px);line-height:1.1;letter-spacing:-.02em;margin-bottom:24px}
+.display em{font-style:normal;color:var(--red)}
+h3{font-size:18px;font-weight:700}
+.eyebrow{font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.1em;color:var(--muted);margin-bottom:18px}
+.sub{color:var(--body);margin:0}
+.price{font-size:28px;font-weight:700;color:var(--red);margin:10px 0;letter-spacing:-.02em}
+.note{color:var(--muted);font-size:13px;margin-top:16px}
+
+.pill{display:inline-flex;align-items:center;height:48px;padding:0 32px;background:var(--red);color:#fff;text-decoration:none;font-size:14px;font-weight:700;text-transform:uppercase;letter-spacing:.1em;border:1px solid var(--red);border-radius:0}
+.pill:hover{background:var(--red2);border-color:var(--red2)}
+.pill.line{background:transparent;border-color:#fff;color:#fff}
+.pill.line:hover{background:#fff;color:#181818}
+.pill.white{background:var(--red);border-color:var(--red)}
+.actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+
+.utility{background:#111;font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.08em;color:var(--body)}
+.utility .wrap{display:flex;justify-content:flex-end;gap:24px;padding-top:8px;padding-bottom:8px}
+.utility span{margin-right:auto}
+.utility a{text-decoration:none}
+.nav{position:sticky;top:0;z-index:10;background:var(--canvas);border-bottom:1px solid var(--card)}
+.nav-row{display:flex;align-items:center;gap:32px;height:64px}
+.nav nav{display:flex;gap:28px;margin:0 auto}
+.nav nav a{text-decoration:none;font-size:13px;font-weight:600;text-transform:uppercase;letter-spacing:.05em}
+.nav nav a:hover{color:var(--red)}
+.nav .pill{height:40px;padding:0 22px}
+
+.hero{display:grid;grid-template-columns:1.1fr 1fr;background:#000;min-height:640px}
+.hero-pic img{width:100%;height:100%;object-fit:cover;object-position:top}
+.hero-text{align-self:end;padding:64px 48px 96px}
+.hero .lead{color:#cfcfcf;font-size:17px;max-width:520px;margin-top:24px}
+
+.sec{padding-top:96px;padding-bottom:96px}
+.sec-head{margin-bottom:40px}
+.sec-head p{color:var(--body);max-width:640px;margin-top:10px}
+.soft{background:#202020}
+
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:48px 24px}
+.card h3{margin-top:20px}
+.card p:not(.sub):not(.price):not(.links){color:var(--body);margin-top:10px}
+.card-pic{display:block;aspect-ratio:4/3;overflow:hidden;background:#000}
+.card-pic img{width:100%;height:100%;object-fit:cover;object-position:top}
+.card-pic.contain{background:#fff}
+.card-pic.contain img{object-fit:contain;padding:10%}
+.card-pic.dark{background:#000}
+.links{display:flex;flex-wrap:wrap;gap:6px 24px;margin-top:12px}
+.links a{font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.1em;text-decoration:none;border-bottom:1px solid var(--red);padding-bottom:2px}
+
+.campaign{display:grid;grid-template-columns:1fr 1fr;background:linear-gradient(180deg,#a00c01,var(--red) 64%)}
+.campaign-pic img{width:100%;height:100%;object-fit:cover}
+.campaign-text{align-self:center;padding:64px 48px;max-width:640px}
+.campaign .eyebrow{color:#fff}
+.campaign .display em{color:#000}
+.campaign-text p{color:#fff}
+.campaign .pill{background:#181818;border-color:#181818}
+.campaign .pill:hover{background:#000}
+
+.rows{border-top:1px solid var(--card)}
+.row{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:22px 0;border-bottom:1px solid var(--card)}
+.row p{margin:0}
+.row h3{font-size:20px;font-weight:500}
+.row .price{font-size:32px;margin:0}
+.go{display:flex;gap:10px}
+.go a{text-decoration:none;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.1em;border:1px solid #666;padding:8px 16px}
+.go a:hover{border-color:#fff}
+
+/* light band: session times */
+#times{background:var(--light);color:#181818}
+#times .sec-head p,#times .note{color:#666}
+#times .rows{border-color:var(--lhair)}
+#times .row{border-color:var(--lhair)}
+#times .row p{font-size:18px}
+#times .pill.line{border-color:#181818;color:#181818}
+#times .pill.line:hover{background:#181818;color:#fff}
+
+.videos{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.videos figure{margin:0}
+.videos video{width:100%;aspect-ratio:9/16;background:#000;object-fit:cover}
+.videos figcaption{font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.1em;color:var(--body);margin-top:12px}
+
+.about{display:grid;grid-template-columns:1fr 2fr;gap:32px}
+.about p{color:var(--body);max-width:720px}
+.contact .display{max-width:900px}
+.contact > p{color:var(--body)}
+.contact .rows{margin-top:48px}
+
+footer{background:#111;color:var(--muted);font-size:13px;border-top:1px solid var(--card)}
+.foot{display:flex;justify-content:space-between;align-items:center;gap:24px;padding-top:48px;padding-bottom:48px}
+.foot img{height:28px;width:auto}
+.foot p{margin:4px 0;text-align:right}
+footer a{color:#fff}
+
+@media (max-width:960px){
+  .wrap{padding-left:24px;padding-right:24px}
+  .nav nav{display:none}
+  .nav-row{justify-content:space-between}
+  .hero,.campaign{grid-template-columns:1fr;min-height:0}
+  .hero-pic img{max-height:520px}
+  .hero-text,.campaign-text{padding:40px 24px 64px}
+  .campaign-pic img{max-height:520px;object-position:top}
+  .cards{grid-template-columns:1fr 1fr}
+  .about{grid-template-columns:1fr}
+  .sec{padding-top:64px;padding-bottom:64px}
+}
+@media (max-width:560px){
+  .utility span{display:none}
+  .utility .wrap{justify-content:space-between}
+  .cards{grid-template-columns:1fr}
+  .videos{grid-template-columns:1fr 1fr;gap:12px}
+  .row{flex-wrap:wrap}
+  .pill{padding:0 22px}
+  .foot{flex-direction:column;align-items:flex-start}
+  .foot p{text-align:left}
+}
