@@ -131,3 +131,21 @@ footer a{color:#fff}
 /* Pictures are always shown in full, never cropped */
 .cards{align-items:start}
 .hero,.campaign{align-items:center}
+/* Keep pictures whole but not too big */
+.card-pic{display:flex;justify-content:center;align-items:center;padding:12px}
+.card-pic img{width:auto;max-width:100%;height:auto;max-height:380px}
+.card-pic.contain img{max-height:200px;padding:0}
+.hero-pic{display:flex;justify-content:center}
+.hero-pic img{width:auto;max-width:100%;max-height:680px}
+.campaign-pic{display:flex;justify-content:center;padding:32px}
+.campaign-pic img{width:auto;max-width:100%;max-height:560px}
+@media (max-width:960px){
+  .card-pic img{max-height:50vh}
+  .hero-pic img{max-height:48vh}
+  .campaign-pic{padding:20px}
+  .campaign-pic img{max-height:50vh}
+}
+@media (max-width:560px){
+  .videos{grid-template-columns:1fr 1fr 1fr;gap:8px}
+}
+.videos{max-width:760px}
