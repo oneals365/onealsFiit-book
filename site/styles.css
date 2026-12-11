@@ -43,7 +43,7 @@ h3{font-size:18px;font-weight:700}
 .nav .pill{height:40px;padding:0 22px}
 
 .hero{display:grid;grid-template-columns:1.1fr 1fr;background:#000;min-height:640px}
-.hero-pic img{width:100%;height:100%;object-fit:cover;object-position:top}
+.hero-pic img{width:100%;height:auto}
 .hero-text{align-self:end;padding:64px 48px 96px}
 .hero .lead{color:#cfcfcf;font-size:17px;max-width:520px;margin-top:24px}
 
@@ -55,8 +55,8 @@ h3{font-size:18px;font-weight:700}
 .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:48px 24px}
 .card h3{margin-top:20px}
 .card p:not(.sub):not(.price):not(.links){color:var(--body);margin-top:10px}
-.card-pic{display:block;aspect-ratio:4/3;overflow:hidden;background:#000}
-.card-pic img{width:100%;height:100%;object-fit:cover;object-position:top}
+.card-pic{display:block;background:#000}
+.card-pic img{width:100%;height:auto}
 .card-pic.contain{background:#fff}
 .card-pic.contain img{object-fit:contain;padding:10%}
 .card-pic.dark{background:#000}
@@ -64,7 +64,7 @@ h3{font-size:18px;font-weight:700}
 .links a{font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.1em;text-decoration:none;border-bottom:1px solid var(--red);padding-bottom:2px}
 
 .campaign{display:grid;grid-template-columns:1fr 1fr;background:linear-gradient(180deg,#a00c01,var(--red) 64%)}
-.campaign-pic img{width:100%;height:100%;object-fit:cover}
+.campaign-pic img{width:100%;height:auto}
 .campaign-text{align-self:center;padding:64px 48px;max-width:640px}
 .campaign .eyebrow{color:#fff}
 .campaign .display em{color:#000}
@@ -92,7 +92,7 @@ h3{font-size:18px;font-weight:700}
 
 .videos{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
 .videos figure{margin:0}
-.videos video{width:100%;aspect-ratio:9/16;background:#000;object-fit:cover}
+.videos video{width:100%;aspect-ratio:9/16;background:#000;object-fit:contain}
 .videos figcaption{font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.1em;color:var(--body);margin-top:12px}
 
 .about{display:grid;grid-template-columns:1fr 2fr;gap:32px}
@@ -112,9 +112,7 @@ footer a{color:#fff}
   .nav nav{display:none}
   .nav-row{justify-content:space-between}
   .hero,.campaign{grid-template-columns:1fr;min-height:0}
-  .hero-pic img{max-height:520px}
   .hero-text,.campaign-text{padding:40px 24px 64px}
-  .campaign-pic img{max-height:520px;object-position:top}
   .cards{grid-template-columns:1fr 1fr}
   .about{grid-template-columns:1fr}
   .sec{padding-top:64px;padding-bottom:64px}
@@ -130,14 +128,6 @@ footer a{color:#fff}
   .foot p{text-align:left}
 }
 
-/* Show every picture in full, never cropped */
-.card-pic{aspect-ratio:auto;overflow:visible}
-.card-pic img{height:auto;object-fit:contain}
-.card-pic.contain{aspect-ratio:4/3}
-.card-pic.contain img{height:100%}
+/* Pictures are always shown in full, never cropped */
 .cards{align-items:start}
-.hero{align-items:center}
-.hero-pic img{height:auto;max-height:none;object-fit:contain}
-.campaign{align-items:center}
-.campaign-pic img{height:auto;max-height:none;object-fit:contain}
-.videos video{object-fit:contain}
+.hero,.campaign{align-items:center}
