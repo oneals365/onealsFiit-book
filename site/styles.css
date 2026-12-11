@@ -149,3 +149,7 @@ footer a{color:#fff}
   .videos{grid-template-columns:1fr 1fr 1fr;gap:8px}
 }
 .videos{max-width:760px}
+#programs .cards{grid-template-columns:repeat(4,1fr)}
+@media (max-width:1100px){#programs .cards{grid-template-columns:1fr 1fr}}
+@media (max-width:560px){#programs .cards{grid-template-columns:1fr}}
+.card .price{font-size:20px;line-height:1.3}
