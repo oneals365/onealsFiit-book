@@ -168,3 +168,8 @@ footer a{color:#fff}
   .campaign-pic img{max-height:none}
 }
 .hero-pic{width:min(100%,680px);height:auto;justify-self:center;margin:0 auto}
+/* Square picture files: the frame takes the picture's own square shape (works on every phone browser) */
+.card-pic,.card-pic.contain,.card-pic.dark,.hero-pic,.campaign-pic{aspect-ratio:auto;height:auto;display:block;background:none;padding:0;overflow:visible}
+.card-pic img,.card-pic.contain img,.hero-pic img,.campaign-pic img{display:block;width:100%;height:auto;aspect-ratio:1/1;max-height:none;object-fit:cover;padding:0}
+.hero-pic{width:min(100%,680px);justify-self:center;margin:0 auto}
+.campaign-pic{max-width:600px;width:100%;justify-self:center}
