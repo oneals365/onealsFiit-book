@@ -85,6 +85,15 @@ var NS={
  calUpsert:function(id,title,date,time,minutes,location,description){
   if(!id)return 'err:no id';var m=calLoad();m[id]={title:title,date:date,time:time,min:minutes||75,loc:location||'',desc:description||'',at:Date.now()};calStore(m);return 'ok'},
  calDelete:function(id){var m=calLoad();delete m[id];calStore(m);return 'ok'},
+ // WhatsApp (wa.js, subs.js): a wa.me link goes straight to the WhatsApp app on the iPhone.
+ openApp:function(url){
+  var u=String(url||''),m=u.match(/^https:\/\/(?:wa\.me|api\.whatsapp\.com\/send)\/?(\d*)\/?(?:\?(.*))?$/);
+  if(m){var q=new URLSearchParams(m[2]||''),ph=m[1]||q.get('phone')||'',t=q.get('text');
+   location.href='whatsapp://send?phone='+encodeURIComponent(ph)+(t?'&text='+encodeURIComponent(t):'');return true}
+  if(/^https:\/\//.test(u)){NS.openWeb(u);return true}
+  return false},
+ // Exercise videos (yt.js) and other pages: open beside the app so the app page is never replaced.
+ openWeb:function(url){var w=null;try{w=window.open(String(url),'_blank','noopener')}catch(e){}if(!w)location.href=String(url);return true},
  saveFile:function(name,mime,text){
   var file;try{file=new File([text],name,{type:mime||'application/octet-stream'})}catch(e){file=null}
   if(file&&navigator.canShare&&navigator.canShare({files:[file]})){

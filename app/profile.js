@@ -22,16 +22,35 @@ function shrink(file,done){const r=new FileReader();r.onload=()=>{const img=new 
  const m=Math.min(img.width,img.height),sx=(img.width-m)/2,sy=(img.height-m)/2;c.getContext('2d').drawImage(img,sx,sy,m,m,0,0,s,s);done(c.toDataURL('image/jpeg',0.82))};
  img.onerror=()=>toast('That picture could not be opened');img.src=r.result};r.readAsDataURL(file)}
 
-function myPhoto(){const u=currentAppUser();if(!u)return '';const p=(state.profileSetup||{})[u.id]||{};return p.photo||u.photo||''}
+// 124.0: the client screens always show the client's own picture or initials, never a coach's.
+function coachPhotos(){const out=new Set();(state.appUsers||[]).forEach(x=>{if(x.role==='Client')return;const q=(state.profileSetup||{})[x.id]||{};[q.photo,x.photo,x.googlePhoto].forEach(v=>{if(v)out.add(v)})});return out}
+function clientPhoto(c,name){const ph=c&&c.photo;return (ph&&!coachPhotos().has(ph))?ph:initialsPic(name||(c&&c.name)||'')}
+// 125.0: the top picture is the signed-in person's Google photo; a photo they took or picked themselves wins;
+// otherwise their initials. (Old saved photos nobody picked on purpose are no longer shown.)
+function coachPhotos(){const out=new Set();(state.appUsers||[]).forEach(x=>{if(x.role==='Client')return;const q=(state.profileSetup||{})[x.id]||{};[q.photo,x.photo,x.googlePhoto].forEach(v=>{if(v)out.add(v)})});return out}
+function myPhoto(){const u=currentAppUser();if(!u)return '';const p=(state.profileSetup||{})[u.id]||{};
+ let ph=(p.photoSet&&p.photo)||u.googlePhoto||'';
+ if(ph&&u.role==='Client'&&ph!==u.googlePhoto&&coachPhotos().has(ph))ph='';
+ return ph||initialsPic(p.name||u.name||'')}
+function initialsPic(name){const ini=String(name).trim().split(/\s+/).map(w=>w.replace(/[^A-Za-z]/g,'')[0]||'').join('').slice(0,2).toUpperCase()||'?';
+ const col=getComputedStyle(document.documentElement).getPropertyValue('--primary').trim()||'#e20d17';
+ const svg=`<svg xmlns="http://www.w3.org/2000/svg" width="96" height="96"><circle cx="48" cy="48" r="48" fill="${col}"/><text x="48" y="60" font-family="sans-serif" font-size="38" font-weight="700" fill="#fff" text-anchor="middle">${ini}</text></svg>`;
+ return 'data:image/svg+xml;utf8,'+encodeURIComponent(svg)}
 function topAvatar(){const a=document.querySelector('.topbar img.avatar');if(!a)return;const ph=myPhoto();
  if(!a.dataset.orig)a.dataset.orig=a.getAttribute('src');
  if(ph){if(a.getAttribute('src')!==ph)a.src=ph;a.classList.add('pf-own')}else{if(a.getAttribute('src')!==a.dataset.orig)a.src=a.dataset.orig;a.classList.remove('pf-own')}
  a.style.cursor='pointer';a.onclick=()=>{if(currentAppUser())go('profileSetup')}}
+// Fetch the signed-in person's Google photo once per app start when it's missing.
+let gpTried='',gpErr='';
+function autoGooglePhoto(){try{const u=currentAppUser();const mail=gmail(u);if(!u||!mail||u.googlePhoto||gpTried===u.id)return;
+ if(!(window.NativeSync&&NativeSync.googleProfile))return;gpTried=u.id;pending=null;NativeSync.googleProfile(mail)}catch(e){}}
+window.r2sGooglePhotoError=()=>gpErr;
 
 function gmail(u){return u&&(u.googleEmail||(/@(gmail|googlemail)\.com$/i.test(u.email||'')?u.email:''))||''}
 let pending=null;
 // Name and picture from the Google account, sent by the app after Google sign-in.
 window.__googleProfile=function(email,name,pic,err){
+ if(err||!pic)gpErr=String(err||'no picture');else gpErr='';
  const cb=pending;pending=null;
  if(err||!pic){if(cb)toast(/UNREGISTERED|unregistered|403|401|10:/.test(String(err))?'Google photo is not switched on yet':'Could not get your Google photo');if(!pic&&!name)return}
  const e=String(email||'').toLowerCase();
@@ -80,7 +99,7 @@ profileSetup=function(){
   const v=id=>($(id).value||'').trim();
   const d={name:v('#pfName'),phone:v('#pfPhone'),email:v('#pfEmail'),dob:$('#pfDob').value,gender:$('#pfGender').value,goal:v('#pfGoal'),height:v('#pfHeight'),weight:v('#pfWeight'),emergency:v('#pfEmergency'),photo,complete:true};
   if(!d.name){toast('Enter your name');return}
-  state.profileSetup[u.id]=d;u.name=d.name;u.photo=photo;
+  d.photoSet=!!photo&&photo!==u.googlePhoto;state.profileSetup[u.id]=d;u.name=d.name;u.photo=photo;
   if(u.role==='Client'){let c=(state.clients||[]).find(x=>x.id===u.clientId)||(state.clients||[]).find(x=>x.userId===u.id);
    if(!c){c={id:'c'+Date.now(),name:d.name,email:d.email||u.email,phone:d.phone,goal:d.goal||'Fitness',weight:parseFloat(d.weight)||0,bodyFat:0,waist:0,completed:0,total:4,userId:u.id,ownerUserId:primaryAdminId(),assignedUserId:primaryAdminId()};state.clients.push(c);u.clientId=c.id}
    Object.assign(c,{name:d.name,phone:d.phone||c.phone,email:d.email||c.email,goal:d.goal||c.goal,photo,userId:u.id});if(parseFloat(d.weight))c.weight=parseFloat(d.weight);state.activeClient=c.id}
@@ -89,7 +108,7 @@ profileSetup=function(){
 
 // Header picture: your own photo once you add one; tap it to open your profile.
 let lastScreen=null;
-const prevRender=render;render=function(){prevRender.apply(this,arguments);try{topAvatar()}catch(e){}
+const prevRender=render;render=function(){prevRender.apply(this,arguments);try{topAvatar();autoGooglePhoto()}catch(e){}
  // A new page always opens at the top.
  const key=state.mode+':'+state.screen;if(key!==lastScreen){lastScreen=key;try{window.scrollTo(0,0);const sc=document.getElementById('screen');if(sc)sc.scrollTop=0}catch(e){}}};
 // Home always goes to the Home page: the coach's dashboard for admins (also from the client view), the client's home for clients.

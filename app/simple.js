@@ -44,7 +44,7 @@ const secLogo=()=>{try{return R2S_SECTIONS[onealsSection()].logo}catch(e){return
 const bindGo=()=>{document.querySelectorAll('#screen [data-sx]').forEach(b=>b.onclick=()=>{const t=b.dataset.sx;
  if(t==='importContacts'){importPhoneContact();return}
  if(t==='signOut'){state.currentUser=null;state.mode='trainer';state.screen='loginScreen';save();render();return}
- if(t==='clientView'){if(!(state.clients||[]).length){toast('Add a client first');return}state.mode='client';state.activeClient=state.activeClient||state.clients[0].id;state.screen='clientHome';save();render();toast('Client view. Menu, Trainer view to go back');return}
+ if(t==='clientView'){if(!(state.clients||[]).length){toast('Add a client first');return}if(window.r2sPickClient){r2sPickClient('Whose view?',id=>{state.mode='client';state.activeClient=id;state.screen='clientHome';save();render();toast('Client view. Menu, Trainer view to go back')});return}state.mode='client';state.activeClient=state.activeClient||state.clients[0].id;state.screen='clientHome';save();render();toast('Client view. Menu, Trainer view to go back');return}
  go(t)})};
 
 // 3. Home
@@ -109,7 +109,7 @@ const GROUPS=[
  ['Clients',[['clients','👥','Clients','Add, find and open clients'],['importContacts','📇','Import from contacts','Add several clients at once'],['groups','👪','Groups','Teams and group classes'],['trainerProgress','↗','Progress','Weight, photos and check-ins']]],
  ['Training',[['trainerAppointments','📅','Calendar and bookings','Sessions and booking requests'],['programs','✓','Programs','Ready-made training plans'],['builder','🏋','Workout builder','Make a workout'],['library','💪','Exercises','Exercise library and wger'],['challenges','🏆','Challenges','Group challenges'],['stretches','🤸','Stretches','Mobility and recovery']]],
  ['Food',[['trainerNutrition','🥗','Nutrition','Food guide and plans'],['mealPlanBuilder','🍽','Meal plans','Make a meal plan'],['detox','🥤','365 Detox','Products and orders']]],
- ['Money',[['invoices','🧾','Invoices and estimates','Bills, receipts, who paid'],['subscriptions','💳','Subscriptions','Weekly and monthly plans'],['businessDashboard','📊','Reports','Clients, sessions and money']]],
+ ['Money',[['invoices','🧾','Invoices and estimates','Bills, receipts, who paid'],['subscriptions','💳','Subscriptions','Daily, weekly and monthly plans'],['businessDashboard','📊','Reports','Clients, sessions and money']]],
  ['Business & Admin',[['adminHub','⚙','Business & Admin','Your business, sign-in and backup'],['notifications','🔔','Alerts','Send alerts to clients'],['shareCenter','↗','Share','Share the app and your details'],['utilities','🧮','Calculators','BMI, calories, 1RM'],['cloudSync','☁','Cloud sync','Keep your phones up to date'],['appearanceSettings','🎨','Appearance','Dark or light, colours and font'],['settingsHome','⚙','Settings','Workout, calendar and app settings'],['clientView','👁','See the client view','How the app looks for a client'],['signOut','🚪','Sign out','Back to the sign-in page']]]
 ];
 moreTrainer=function(){
