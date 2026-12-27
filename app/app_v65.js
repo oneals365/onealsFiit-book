@@ -531,7 +531,7 @@ function screen(html){
 function trainerDashboard(){
  const assigned=state.assignments.length, complete=Object.values(state.logs).filter(x=>x.complete).length;
  screen(`
- <section class="hero card"><div><p class="eyebrow">ONEALS FIIT TRAINER</p><h1>Coach Dashboard</h1><div class="sub">Build v60 · Instant Theme + Home Blend</div><p>Build programs. Assign workouts. Track every client.</p></div><img src="assets/trainer.webp"></section>
+ <section class="hero card"><div><p class="eyebrow">ONEALS FIIT TRAINER</p><h1>Coach Dashboard</h1><div class="sub">Build v60 · Instant Theme + Home Blend</div><p>Build programs. Assign workouts. Track every client.</p></div><img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' fill='%23222'/%3E%3Ccircle cx='50' cy='38' r='18' fill='%23666'/%3E%3Cellipse cx='50' cy='90' rx='32' ry='24' fill='%23666'/%3E%3C/svg%3E"></section>
  <div class="stats"><div class="stat"><b>${state.clients.length}</b><span>Clients</span></div><div class="stat"><b>${assigned}</b><span>Assigned</span></div><div class="stat"><b>${complete}</b><span>Completed</span></div></div>
  <div class="section-head"><h3>Today's clients</h3><button class="secondary mini" id="newClient">+ Client</button></div>
  <section class="card list">${visibleClients().map(c=>clientRow(c)).join('')}</section>
@@ -1431,7 +1431,7 @@ function editAppUser(id){
 
 function clientHome(){
  const c=client(state.activeClient);const as=state.assignments.filter(a=>a.clientId===c.id);const completed=as.filter(a=>state.logs[a.id]?.complete).length;
- screen(`<section class="hero card"><div><p class="eyebrow">ONEALS FIIT CLIENT</p><h1>Hi, ${c.name.split(' ')[0]}.</h1><p>Your coach has your plan ready.</p></div><img src="assets/trainer.webp"></section>
+ screen(`<section class="hero card"><div><p class="eyebrow">ONEALS FIIT CLIENT</p><h1>Hi, ${c.name.split(' ')[0]}.</h1><p>Your coach has your plan ready.</p></div><img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' fill='%23222'/%3E%3Ccircle cx='50' cy='38' r='18' fill='%23666'/%3E%3Cellipse cx='50' cy='90' rx='32' ry='24' fill='%23666'/%3E%3C/svg%3E"></section>
  <div class="stats"><div class="stat"><b>${as.length}</b><span>Assigned</span></div><div class="stat"><b>${completed}</b><span>Complete</span></div><div class="stat"><b>${c.weight}</b><span>Weight lb</span></div></div>
  <div class="section-head"><h3>Today's training</h3></div>
  <section class="card">${as.length?as.map(a=>assignmentCard(a)).join(''):'<div class="empty">No workout assigned today.</div>'}</section>`);
