@@ -14,7 +14,7 @@
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="assets/icon-180.png">
 <link rel="preload" href="assets/fonts/barlow-condensed-latin-900-italic.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="styles.css?v=9">
+<link rel="stylesheet" href="styles.css?v=10">
 </head>
 <body>
 <a class="skip" href="#programs">Skip to programs</a>
@@ -36,98 +36,218 @@
 <section id="programs" class="black">
   <div class="in">
     <h2>What do you want?</h2>
-    <p class="lead">Pick a goal and I'll show you the program for it.</p>
+    <p class="lead">Pick a goal and I'll show you the programs for it.</p>
     <div class="goals" role="tablist" aria-label="Your goal">
-      <button role="tab" id="t-strength" aria-controls="strength">Get strong</button>
-      <button role="tab" id="t-weightloss" aria-controls="weightloss">Lose weight</button>
-      <button role="tab" id="t-advanced" aria-controls="advanced">Push harder</button>
-      <button role="tab" id="t-glutes" aria-controls="glutes">Legs and glutes</button>
-      <button role="tab" id="t-forty" aria-controls="forty">Fit over 40</button>
-      <button role="tab" id="t-prediabetes" aria-controls="prediabetes">Pre-diabetes</button>
-      <button role="tab" id="t-kids" aria-controls="kids">Kids and teens</button>
-      <button role="tab" id="t-corporate" aria-controls="corporate">My company</button>
-      </div>
+      <button role="tab" id="t-lose" aria-controls="g-lose">Lose weight</button>
+      <button role="tab" id="t-muscle" aria-controls="g-muscle">Build muscle</button>
+      <button role="tab" id="t-coach" aria-controls="g-coach">1-on-1 coaching</button>
+      <button role="tab" id="t-fit" aria-controls="g-fit">Get fit</button>
+      <button role="tab" id="t-legs" aria-controls="g-legs">Legs and glutes</button>
+      <button role="tab" id="t-buddy" aria-controls="g-buddy">With a buddy</button>
+      <button role="tab" id="t-over40" aria-controls="g-over40">Fit over 40</button>
+      <button role="tab" id="t-health" aria-controls="g-health">Better health</button>
+      <button role="tab" id="t-youth" aria-controls="g-youth">Kids and teens</button>
+      <button role="tab" id="t-company" aria-controls="g-company">My company</button>
+    </div>
     <div class="progs">
-    <article class="prog" id="strength">
-      <a class="flyer" href="assets/transform-strength.jpg" aria-label="See the Personal training flyer full size"><img src="assets/transform-strength.jpg" alt="Transform your body, build your strength flyer"></a>
-      <div class="info">
-        <h3>Personal training</h3>
-        <p class="sub">1-on-1, at a time that suits you</p>
-        
-        <ul><li>Strength, conditioning, mobility and fat loss</li><li>A plan that changes as you get stronger</li><li>Meal plans, grocery lists and calorie guidance</li></ul>
-        <p class="acts"><a class="btn red" href="https://oneals365.github.io/onealsFiit-book/?s=pt">Book personal training</a><a class="txt" href="https://wa.me/12462591572?text=Hi%20Oneal%2C%20I%27d%20like%20a%20written%20training%20program.">Or ask for a written program</a></p>
+      <div class="goal" id="g-lose">
+        <p class="swipe">Swipe to see all 5</p>
+        <div class="many">
+        <article class="prog" id="drop15">
+          <a class="flyer" href="assets/drop-15.jpg" aria-label="See the Drop 15 flyer full size"><img src="assets/drop-15.jpg" alt="Drop 15 weight-loss program flyer" width="1080" height="1080" loading="lazy"></a>
+          <div class="info">
+            <h3>Drop 15</h3>
+            <p class="sub">Drop 15 lbs in 6 weeks or half back</p>
+            <ul><li>Structured training</li><li>Nutrition guidance</li><li>Accountability</li></ul>
+            <p class="acts"><a class="btn red" href="https://wa.me/12462591572?text=Hi%20Oneal%2C%20I%27d%20like%20to%20start%20the%20Drop%2015%20program.">Start Drop 15</a></p>
+          </div>
+        </article>
+        <article class="prog" id="weightloss">
+          <a class="flyer" href="assets/6wk-basic-advanced.jpg" aria-label="See the 6 week weight-loss flyer full size"><img src="assets/6wk-basic-advanced.jpg" alt="6 week weight-loss programs flyer, Basic and Advanced" width="1080" height="1080" loading="lazy"></a>
+          <div class="info">
+            <h3>6 week weight-loss</h3>
+            <p class="sub">Basic is 3 days a week, Advanced is 4</p>
+            <p class="price">Basic $780 BBD / Advanced $960 BBD</p>
+            <ul><li>Strength training, cardio and core</li><li>Nutrition guidance and progress tracking</li><li>Advanced trains harder</li></ul>
+            <p class="acts"><a class="btn red" href="https://wa.me/12462591572?text=Hi%20Oneal%2C%20I%27d%20like%20to%20join%20the%206%20week%20weight-loss%20program.">Join the 6 week program</a></p>
+          </div>
+        </article>
+        <article class="prog" id="rapid">
+          <a class="flyer" href="assets/6wk-rapid.jpg" aria-label="See the 6 week rapid weight-loss flyer full size"><img src="assets/6wk-rapid.jpg" alt="6 week rapid weight-loss programme flyer" width="1080" height="1080" loading="lazy"></a>
+          <div class="info">
+            <h3>6 week rapid weight-loss</h3>
+            <p class="sub">Personal training for 6 weeks</p>
+            <ul><li>Structured weight training</li><li>Cardio conditioning and nutrition guidance</li><li>Progress tracking and support</li></ul>
+            <p class="acts"><a class="btn red" href="https://wa.me/12462591572?text=Hi%20Oneal%2C%20I%27d%20like%20to%20enroll%20in%20the%206%20week%20rapid%20weight-loss%20programme.">Enroll now</a></p>
+          </div>
+        </article>
+        <article class="prog" id="transformation">
+          <a class="flyer" href="assets/weight-loss-6-8-12.jpg" aria-label="See the 6, 8 or 12 week transformation flyer full size"><img src="assets/weight-loss-6-8-12.jpg" alt="Weight-loss transformation programmes flyer, 6, 8 and 12 weeks" width="1080" height="1182" loading="lazy"></a>
+          <div class="info">
+            <h3>6, 8 or 12 week transformation</h3>
+            <p class="sub">4 days a week: 24, 32 or 48 sessions</p>
+            <ul><li>Personal training and progressive weights</li><li>Cardio, core and nutrition guidance</li><li>Progress tracking and assessments</li></ul>
+            <p class="acts"><a class="btn red" href="https://wa.me/12462591572?text=Hi%20Oneal%2C%20I%27d%20like%20to%20join%20a%20weight-loss%20transformation%20programme%20%286%2C%208%20or%2012%20weeks%29.">Choose your weeks</a><a class="txt" href="assets/lose-the-weight.jpg" data-flyer="Lose the weight, rebuild your health flyer">See the second flyer</a></p>
+          </div>
+        </article>
+        <article class="prog" id="advanced">
+          <a class="flyer" href="assets/8wk-advanced-weight-loss.jpg" aria-label="See the 8 week advanced weight-loss flyer full size"><img src="assets/8wk-advanced-weight-loss.jpg" alt="8 week advanced weight-loss program flyer" width="900" height="900" loading="lazy"></a>
+          <div class="info">
+            <h3>8 week advanced weight-loss</h3>
+            <p class="sub">Personal training 4 days a week</p>
+            <ul><li>Your own meal plan and cardio sessions</li><li>A weekend group session</li><li>Weekly check-ins and progress tracking</li></ul>
+            <p class="acts"><a class="btn red" href="https://wa.me/12462591572?text=Hi%20Oneal%2C%20I%27d%20like%20to%20join%20the%208%20week%20advanced%20weight-loss%20program.">Get started</a></p>
+          </div>
+        </article>
+        </div>
       </div>
-    </article>
-    <article class="prog" id="weightloss">
-      <a class="flyer" href="assets/6wk-weight-loss.jpg" aria-label="See the 6 week weight-loss flyer full size"><img src="assets/6wk-weight-loss.jpg" alt="6 week weight-loss programs flyer, Basic and Advanced" loading="lazy"></a>
-      <div class="info">
-        <h3>6 week weight-loss</h3>
-        <p class="sub">Basic is 3 days a week, Advanced is 4</p>
-        <p class="price">Basic $780 BBD / Advanced $960 BBD</p>
-        <ul><li>Weight-loss and strength training, cardio and core</li><li>Nutrition guidance and progress tracking</li><li>Advanced adds harder training</li></ul>
-        <p class="acts"><a class="btn red" href="https://wa.me/12462591572?text=Hi%20Oneal%2C%20I%27d%20like%20to%20join%20the%206%20week%20weight-loss%20program.">Join the 6 week program</a></p>
+      <div class="goal" id="g-muscle">
+        <p class="swipe">Swipe to see all 2</p>
+        <div class="many">
+        <article class="prog" id="gain">
+          <a class="flyer" href="assets/weight-gain.jpg" aria-label="See the Weight gain transformation flyer full size"><img src="assets/weight-gain.jpg" alt="Weight gain transformation program flyer" width="1080" height="1080" loading="lazy"></a>
+          <div class="info">
+            <h3>Weight gain transformation</h3>
+            <p class="sub">Put on size the right way</p>
+            <ul><li>Strength training and muscle development</li><li>Nutrition guidance to fuel growth</li><li>Progress tracking and support</li></ul>
+            <p class="acts"><a class="btn red" href="https://wa.me/12462591572?text=Hi%20Oneal%2C%20I%27d%20like%20to%20join%20the%20Weight%20Gain%20Transformation%20program.">Get started</a></p>
+          </div>
+        </article>
+        <article class="prog" id="ripped">
+          <a class="flyer" href="assets/ripped-4wk.jpg" aria-label="See the Ripped 2 Shredz, 4 weeks flyer full size"><img src="assets/ripped-4wk.jpg" alt="Ripped 2 Shredz 4 week transformation program flyer" width="1080" height="1080" loading="lazy"></a>
+          <div class="info">
+            <h3>Ripped 2 Shredz, 4 weeks</h3>
+            <p class="sub">No off days</p>
+            <ul><li>Burn fat and build lean muscle</li><li>Improve your conditioning</li><li>A stronger core</li></ul>
+            <p class="acts"><a class="btn red" href="https://wa.me/12462591572?text=Hi%20Oneal%2C%20I%27d%20like%20to%20register%20for%20the%204%20week%20Ripped%202%20Shredz%20program.">Register today</a></p>
+          </div>
+        </article>
+        </div>
       </div>
-    </article>
-    <article class="prog" id="advanced">
-      <a class="flyer" href="assets/8wk-advanced-weight-loss.jpg" aria-label="See the 8 week advanced weight-loss flyer full size"><img src="assets/8wk-advanced-weight-loss.jpg" alt="8 week advanced weight-loss program flyer" loading="lazy"></a>
-      <div class="info">
-        <h3>8 week advanced weight-loss</h3>
-        <p class="sub">Personal training 4 days a week</p>
-        
-        <ul><li>Your own meal plan and cardio sessions</li><li>A weekend group session</li><li>Weekly check-ins and progress tracking</li></ul>
-        <p class="acts"><a class="btn red" href="https://wa.me/12462591572?text=Hi%20Oneal%2C%20I%27d%20like%20to%20join%20the%208%20week%20advanced%20weight-loss%20program.">Get started</a></p>
+      <div class="goal" id="g-coach">
+        <article class="prog" id="strength">
+          <a class="flyer" href="assets/transform-strength.jpg" aria-label="See the Personal training flyer full size"><img src="assets/transform-strength.jpg" alt="Transform your body, build your strength flyer" width="1000" height="1000" loading="lazy"></a>
+          <div class="info">
+            <h3>Personal training</h3>
+            <p class="sub">1-on-1, at a time that suits you</p>
+            <ul><li>Strength, conditioning, mobility and fat loss</li><li>A plan that changes as you get stronger</li><li>Meal plans, grocery lists and calorie guidance</li></ul>
+            <p class="acts"><a class="btn red" href="https://oneals365.github.io/onealsFiit-book/?s=pt">Book personal training</a><a class="txt" href="https://wa.me/12462591572?text=Hi%20Oneal%2C%20I%27d%20like%20a%20written%20training%20program.">Or ask for a written program</a></p>
+          </div>
+        </article>
       </div>
-    </article>
-    <article class="prog" id="glutes">
-      <a class="flyer" href="assets/8wk-quad-glute.jpg" aria-label="See the 8 week Quad + Glute Blaster flyer full size"><img src="assets/8wk-quad-glute.jpg" alt="8 week Quad and Glute Blaster flyer" loading="lazy"></a>
-      <div class="info">
-        <h3>8 week Quad + Glute Blaster</h3>
-        <p class="sub">Structured lower-body training</p>
-        
-        <ul><li>Build fuller glutes</li><li>Define your quads</li><li>Get stronger and more powerful</li></ul>
-        <p class="acts"><a class="btn red" href="https://wa.me/12462591572?text=Hi%20Oneal%2C%20I%27d%20like%20to%20enroll%20in%20the%20Quad%20%2B%20Glute%20Blaster.">Enroll now</a></p>
+      <div class="goal" id="g-fit">
+        <article class="prog" id="fitness">
+          <a class="flyer" href="assets/6wk-fitness.jpg" aria-label="See the 6 week fitness programme flyer full size"><img src="assets/6wk-fitness.jpg" alt="6 week fitness programme flyer" width="1080" height="1080" loading="lazy"></a>
+          <div class="info">
+            <h3>6 week fitness programme</h3>
+            <p class="sub">Commit to 6 weeks</p>
+            <ul><li>Strength, conditioning and cardio</li><li>Core, stability and muscular endurance</li><li>Nutrition guidance, progress tracking and support</li></ul>
+            <p class="acts"><a class="btn red" href="https://wa.me/12462591572?text=Hi%20Oneal%2C%20I%27d%20like%20to%20enroll%20in%20the%206%20week%20fitness%20programme.">Enroll now</a></p>
+          </div>
+        </article>
       </div>
-    </article>
-    <article class="prog" id="forty">
-      <a class="flyer" href="assets/best-shape-at-40.jpg" aria-label="See the Best Shape at 40 flyer full size"><img src="assets/best-shape-at-40.jpg" alt="In your best shape at 40 flyer" loading="lazy"></a>
-      <div class="info">
-        <h3>Best Shape at 40</h3>
-        <p class="sub">Age is not your limit. Your habits are.</p>
-        
-        <ul><li>Training plan and meal plan</li><li>Strength and toning workouts</li><li>Body composition tracking and regular check-ins</li></ul>
-        <p class="acts"><a class="btn red" href="https://wa.me/12462591572?text=Hi%20Oneal%2C%20tell%20me%20about%20the%20Best%20Shape%20at%2040%20programme.">Ask about Best Shape at 40</a></p>
+      <div class="goal" id="g-legs">
+        <article class="prog" id="glutes">
+          <a class="flyer" href="assets/quad-glute-6-8wk.jpg" aria-label="See the Quad + Glute Blaster flyer full size"><img src="assets/quad-glute-6-8wk.jpg" alt="6 week and 8 week Quad and Glute Blaster flyer" width="1080" height="1080" loading="lazy"></a>
+          <div class="info">
+            <h3>Quad + Glute Blaster</h3>
+            <p class="sub">6 week and 8 week programmes</p>
+            <ul><li>Build fuller glutes</li><li>Define your quads</li><li>Increase lower-body strength, shape and power</li></ul>
+            <p class="acts"><a class="btn red" href="https://wa.me/12462591572?text=Hi%20Oneal%2C%20I%27d%20like%20to%20enroll%20in%20the%20Quad%20%2B%20Glute%20Blaster%20%286%20or%208%20weeks%29.">Enroll now</a></p>
+          </div>
+        </article>
       </div>
-    </article>
-    <article class="prog" id="prediabetes">
-      <a class="flyer" href="assets/pre-diabetes-info.jpg" aria-label="See the Pre-Diabetes Reversal flyer full size"><img src="assets/pre-diabetes-info.jpg" alt="Pre-Diabetes Reversal Program flyer" loading="lazy"></a>
-      <div class="info">
-        <h3>Pre-Diabetes Reversal</h3>
-        <p class="sub">For people at risk of type 2 diabetes</p>
-        
-        <ul><li>Personalised nutrition plan and structured training</li><li>Blood-sugar management</li><li>Weekly coaching and progress tracking</li></ul>
-        <p class="acts"><a class="btn red" href="https://wa.me/12462591572?text=Hi%20Oneal%2C%20I%27d%20like%20to%20join%20the%20Pre-Diabetes%20Reversal%20Program.">Join the program</a></p>
+      <div class="goal" id="g-buddy">
+        <article class="prog" id="buddyup">
+          <a class="flyer" href="assets/buddy-up.jpg" aria-label="See the Buddy Up flyer full size"><img src="assets/buddy-up.jpg" alt="Buddy Up training program flyer, second person pays half" width="1080" height="1080" loading="lazy"></a>
+          <div class="info">
+            <h3>Buddy Up</h3>
+            <p class="sub">Same goals. Stronger together.</p>
+            <p class="price">2nd person pays half</p>
+            <ul><li>New sign ups only</li><li>Strength, conditioning and fat-loss focus</li><li>Partner motivation and accountability</li></ul>
+            <p class="acts"><a class="btn red" href="https://wa.me/12462591572?text=Hi%20Oneal%2C%20I%27d%20like%20to%20sign%20up%20for%20Buddy%20Up%20with%20a%20partner.">Sign up together</a></p>
+          </div>
+        </article>
       </div>
-    </article>
-    <article class="prog" id="kids">
-      <a class="flyer" href="assets/kids-teens.jpg" aria-label="See the Kids + Teens, 8 to 15 flyer full size"><img src="assets/kids-teens.jpg" alt="Kids and Teens 8 to 15 weight training and athletic performance flyer" loading="lazy"></a>
-      <div class="info">
-        <h3>Kids + Teens, 8 to 15</h3>
-        <p class="sub">With Chris Trains and Ramo Fit</p>
-        
-        <ul><li>Build strength, speed and confidence</li><li>Age-appropriate training</li><li>Proper technique, safe and fun</li></ul>
-        <p class="acts"><a class="btn red" href="https://wa.me/12462591572?text=Hi%20Oneal%2C%20I%27d%20like%20to%20register%20my%20child%20for%20Kids%20%2B%20Teens.">Register your child</a></p>
+      <div class="goal" id="g-over40">
+        <article class="prog" id="forty">
+          <a class="flyer" href="assets/best-shape-at-40.jpg" aria-label="See the Best Shape at 40 flyer full size"><img src="assets/best-shape-at-40.jpg" alt="In your best shape at 40 flyer" width="800" height="1000" loading="lazy"></a>
+          <div class="info">
+            <h3>Best Shape at 40</h3>
+            <p class="sub">Age is not your limit. Your habits are.</p>
+            <ul><li>Training plan and meal plan</li><li>Strength and toning workouts</li><li>Body composition tracking and regular check-ins</li></ul>
+            <p class="acts"><a class="btn red" href="https://wa.me/12462591572?text=Hi%20Oneal%2C%20tell%20me%20about%20the%20Best%20Shape%20at%2040%20programme.">Ask about Best Shape at 40</a></p>
+          </div>
+        </article>
       </div>
-    </article>
-    <article class="prog" id="corporate">
-      <a class="flyer" href="assets/corporate-2027.jpg" aria-label="See the Corporate 2027 wellness flyer full size"><img src="assets/corporate-2027.jpg" alt="Corporate 2027 wellness program flyer" loading="lazy"></a>
-      <div class="info">
-        <h3>Corporate 2027 wellness</h3>
-        <p class="sub">On-site, online or hybrid</p>
-        <p class="price">3, 6 or 12 month plans</p>
-        <ul><li>Group workouts and team challenges</li><li>Health checks and nutrition talks</li><li>Progress reports for HR</li></ul>
-        <p class="acts"><a class="btn red" href="https://wa.me/12462591572?text=Hi%20Oneal%2C%20I%27d%20like%20to%20book%20a%20corporate%20wellness%20consultation%20for%20my%20company.">Talk to me about your team</a></p>
+      <div class="goal" id="g-health">
+        <p class="swipe">Swipe to see all 2</p>
+        <div class="many">
+        <article class="prog" id="bloodpressure">
+          <a class="flyer" href="assets/blood-pressure.jpg" aria-label="See the 6 week high blood pressure flyer full size"><img src="assets/blood-pressure.jpg" alt="6 week high blood pressure health and fitness programme flyer" width="1080" height="1080" loading="lazy"></a>
+          <div class="info">
+            <h3>6 week high blood pressure</h3>
+            <p class="sub">Fitness, nutrition and blood pressure support</p>
+            <p class="price">$960</p>
+            <ul><li>Supervised personal training</li><li>Healthy eating guidance</li><li>Progress tracking, including blood pressure</li><li>Medical clearance is required if your blood pressure is uncontrolled. This works alongside your prescribed treatment and does not replace it.</li></ul>
+            <p class="acts"><a class="btn red" href="https://wa.me/12462591572?text=Hi%20Oneal%2C%20I%27d%20like%20to%20ask%20about%20the%206%20week%20high%20blood%20pressure%20programme.">Ask about this programme</a></p>
+          </div>
+        </article>
+        <article class="prog" id="prediabetes">
+          <a class="flyer" href="assets/pre-diabetes-info.jpg" aria-label="See the Pre-Diabetes Reversal flyer full size"><img src="assets/pre-diabetes-info.jpg" alt="Pre-Diabetes Reversal Program flyer" width="1000" height="1000" loading="lazy"></a>
+          <div class="info">
+            <h3>Pre-Diabetes Reversal</h3>
+            <p class="sub">For people at risk of type 2 diabetes</p>
+            <ul><li>Personalised nutrition plan and structured training</li><li>Blood-sugar management</li><li>Weekly coaching and progress tracking</li></ul>
+            <p class="acts"><a class="btn red" href="https://wa.me/12462591572?text=Hi%20Oneal%2C%20I%27d%20like%20to%20join%20the%20Pre-Diabetes%20Reversal%20Program.">Join the program</a></p>
+          </div>
+        </article>
+        </div>
       </div>
-    </article>
+      <div class="goal" id="g-youth">
+        <p class="swipe">Swipe to see all 3</p>
+        <div class="many">
+        <article class="prog" id="kids">
+          <a class="flyer" href="assets/fit-youth.jpg" aria-label="See the Fit Youth Barbados flyer full size"><img src="assets/fit-youth.jpg" alt="Fit Youth Barbados kids and teens fitness training flyer" width="1080" height="1080" loading="lazy"></a>
+          <div class="info">
+            <h3>Fit Youth Barbados</h3>
+            <p class="sub">With Chris Trains and Ramo Fit</p>
+            <ul><li>Ages 5 to 8 with a parent or guardian</li><li>Ages 9 to 17</li><li>Strength, fitness, confidence and focus</li></ul>
+            <p class="acts"><a class="btn red" href="https://wa.me/12462591572?text=Hi%20Oneal%2C%20I%27d%20like%20to%20register%20my%20child%20for%20Fit%20Youth%20Barbados.">Register your child</a></p>
+          </div>
+        </article>
+        <article class="prog" id="boys">
+          <a class="flyer" href="assets/boys-10-15.jpg" aria-label="See the Weight training for boys flyer full size"><img src="assets/boys-10-15.jpg" alt="Weight training for boys ages 10 to 15 flyer" width="1080" height="1080" loading="lazy"></a>
+          <div class="info">
+            <h3>Weight training for boys</h3>
+            <p class="sub">Ages 10 to 15, in the gym</p>
+            <ul><li>Supervised training</li><li>Proper lifting technique</li><li>Strength, fitness and confidence</li></ul>
+            <p class="acts"><a class="btn red" href="https://wa.me/12462591572?text=Hi%20Oneal%2C%20I%27d%20like%20to%20book%20my%20son%27s%20spot%20in%20Weight%20Training%20for%20Boys.">Book your son&#x27;s spot</a></p>
+          </div>
+        </article>
+        <article class="prog" id="teens">
+          <a class="flyer" href="assets/teen-15-17.jpg" aria-label="See the Teen fitness and strength flyer full size"><img src="assets/teen-15-17.jpg" alt="Teen fitness and strength development programme flyer, ages 15 to 17" width="1080" height="1080" loading="lazy"></a>
+          <div class="info">
+            <h3>Teen fitness and strength</h3>
+            <p class="sub">Ages 15 to 17, with parent or guardian consent</p>
+            <ul><li>Strength, speed and agility</li><li>Lifting technique, balance and posture</li><li>Sports-specific development</li></ul>
+            <p class="acts"><a class="btn red" href="https://wa.me/12462591572?text=Hi%20Oneal%2C%20I%27d%20like%20to%20ask%20about%20the%20Teen%20Fitness%20%26%20Strength%20programme.">Ask about the teen programme</a></p>
+          </div>
+        </article>
+        </div>
+      </div>
+      <div class="goal" id="g-company">
+        <article class="prog" id="corporate">
+          <a class="flyer" href="assets/corporate-2027.jpg" aria-label="See the Corporate 2027 wellness flyer full size"><img src="assets/corporate-2027.jpg" alt="Corporate 2027 wellness program flyer" width="1000" height="1000" loading="lazy"></a>
+          <div class="info">
+            <h3>Corporate 2027 wellness</h3>
+            <p class="sub">On-site, online or hybrid</p>
+            <p class="price">3, 6 or 12 month plans</p>
+            <ul><li>Group workouts and team challenges</li><li>Health checks and nutrition talks</li><li>Progress reports for HR</li></ul>
+            <p class="acts"><a class="btn red" href="https://wa.me/12462591572?text=Hi%20Oneal%2C%20I%27d%20like%20to%20book%20a%20corporate%20wellness%20consultation%20for%20my%20company.">Talk to me about your team</a></p>
+          </div>
+        </article>
+      </div>
     </div>
     <p class="note">Gym membership is not included in program prices. Tap a flyer to see it full size.</p>
   </div>
@@ -188,7 +308,7 @@
 
 <section class="white" id="extras">
   <div class="in pair">
-    <article><img src="assets/detox.png" alt="365 Detox logo" width="320" height="311" loading="lazy"><div><h2>365 Detox</h2><p>My nutrition reset: short, structured programs and products, ordered on WhatsApp and delivered to you.</p><p class="acts"><a class="btn red" href="https://wa.me/12462591572?text=Hi%2C%20I%27d%20like%20to%20ask%20about%20365%20Detox.">Ask about 365 Detox</a></p></div></article>
+    <article><a class="flyer" href="assets/365-detox.jpg" aria-label="See the 365 Detox flyer full size"><img class="gift" src="assets/365-detox.jpg" alt="365 Detox by Oneal 5 day program flyer" width="1080" height="1080" loading="lazy"></a><div><h2>365 Detox</h2><p class="cost">$175 BBD</p><p>My 5 day program for women and men: 5 bottles of fresh herbal drink, one a day for 5 days. Islandwide delivery is $10 BBD. Results may vary.</p><p class="acts"><a class="btn red" href="https://wa.me/12462591572?text=Hi%20Oneal%2C%20I%27d%20like%20to%20order%20the%205%20day%20365%20Detox.">Order 365 Detox</a><a class="txt" href="https://instagram.com/365detoxbyoneal">@365detoxbyoneal</a></p></div></article>
     <article><img class="gift" src="assets/gift-card.jpg" alt="Oneals Fiit $150 workout gift card" width="1000" height="730" loading="lazy"><div><h2>$150 gift card</h2><p>3 workout days for someone who keeps saying they'll start Monday.</p><p class="acts"><a class="btn red" href="https://wa.me/12462591572?text=Hi%20Oneal%2C%20I%27d%20like%20to%20buy%20a%20%24150%20Workout%20Gift%20Card.">Buy a gift card</a></p></div></article>
   </div>
 </section>
@@ -219,6 +339,6 @@
 <div class="bar"><a href="https://oneals365.github.io/onealsFiit-book/">Book a session</a><a href="https://wa.me/12462591572?text=Hi%20Oneal%2C%20I%27d%20like%20to%20know%20more%20about%20training.">WhatsApp</a></div>
 
 <dialog id="view" aria-label="Flyer"><button type="button">Close</button><img alt=""></dialog>
-<script src="site.js"></script>
+<script src="site.js?v=2"></script>
 </body>
 </html>

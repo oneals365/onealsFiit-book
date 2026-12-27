@@ -22,10 +22,13 @@
       pick(tabs[(n + tabs.length) % tabs.length], true);
     });
   });
-  // links such as #forty or #kids open that program
+  // links such as #forty or #kids open the goal that holds that program
   const fromHash = () => {
-    const t = document.getElementById('t-' + location.hash.slice(1));
-    if (t) { pick(t); document.getElementById('programs').scrollIntoView(); }
+    const el = location.hash.length > 1 && document.getElementById(location.hash.slice(1));
+    const goal = el && el.closest('.goal');
+    if (!goal) return;
+    pick(document.getElementById('t-' + goal.id.slice(2)));
+    el.scrollIntoView({ inline: 'start' });
   };
   pick(tabs[0]);
   fromHash();
