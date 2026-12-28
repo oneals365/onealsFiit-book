@@ -21,6 +21,8 @@
  function photoOf(u){if(!u)return '';const p=((state.profileSetup||{})[u.id])||{};return (p.photoSet&&p.photo)||u.googlePhoto||''}
  function coachPic(){
   const w=ws();
+  // 149.0: a client's phone connected by a coach link gets the coach's photo with its plan (clientlink.js).
+  const card=(state.r2sCoachCard||{})[w];if(card&&card.photo)return card.photo;
   const mine=photoOf(coachUser(w));
   if(mine)return mine;
   const own=(typeof state.homeImage==='string'&&state.homeImage.startsWith('data:image')&&(state.homeImageWs||'main')===w)?state.homeImage:'';
