@@ -10,10 +10,13 @@ var later=function(fn){setTimeout(fn,0)};
 
 /* ---------- pictures: kept in IndexedDB, read back without waiting ---------- */
 var imgs=new Map(),db=null;
+// Safari sometimes never answers indexedDB.open (first open after an update or after storage was
+// cleared). Never wait more than a few seconds: the app starts anyway and pictures come later.
+function capped(p,ms){return Promise.race([p,new Promise(function(ok){setTimeout(ok,ms)})])}
 function openDb(){return new Promise(function(ok){
  try{var r=indexedDB.open('r2s-pictures',1);
-  r.onupgradeneeded=function(){r.result.createObjectStore('img')};
-  r.onsuccess=function(){db=r.result;ok()};r.onerror=function(){ok()};}catch(e){ok()}})}
+  r.onupgradeneeded=function(){try{r.result.createObjectStore('img')}catch(e){}};
+  r.onsuccess=function(){db=r.result;ok()};r.onerror=function(){ok()};r.onblocked=function(){ok()};}catch(e){ok()}})}
 function loadAll(){return new Promise(function(ok){
  if(!db)return ok();
  try{var t=db.transaction('img','readonly'),s=t.objectStore('img'),c=s.openCursor();
@@ -116,9 +119,41 @@ window.NativeSync=NS;
 window.NativeCalendar={syncEvent:function(id,title,date,time,loc,desc,min){NS.calUpsert(String(id),title,date,time,min,loc,desc)},deleteEvent:function(id){NS.calDelete(String(id))}};
 window.__r2sIos={calLoad:calLoad,isStandalone:function(){return navigator.standalone===true||matchMedia('(display-mode: standalone)').matches}};
 
+/* ---------- Safari with "Block All Cookies" (or a full disk) refuses localStorage, and the app
+   would stop on its first line. Keep the data in memory for this visit instead of a blank page. ---------- */
+(function(){var ok=true;try{var k='__r2sT';localStorage.setItem(k,'1');localStorage.removeItem(k)}catch(e){ok=!!(e&&/quota/i.test(String(e.name||e.message))&&window.localStorage)}
+ if(ok)return;var m={};var mem={getItem:function(k){return Object.prototype.hasOwnProperty.call(m,k)?m[k]:null},setItem:function(k,v){m[k]=String(v)},removeItem:function(k){delete m[k]},clear:function(){m={}},key:function(i){return Object.keys(m)[i]||null}};
+ Object.defineProperty(mem,'length',{get:function(){return Object.keys(m).length}});
+ try{Object.defineProperty(window,'localStorage',{configurable:true,value:mem})}catch(e){}
+ window.__r2sNoStorage=true;})();
+
+/* ---------- if the app has not started after a while, say why and offer a fix ---------- */
+var bootErrs=[];
+addEventListener('error',function(e){bootErrs.push((e.message||'error')+(e.filename?' ('+String(e.filename).split('/').pop()+':'+e.lineno+')':''))});
+addEventListener('unhandledrejection',function(e){var r=e.reason;bootErrs.push('promise: '+String(r&&r.message||r))});
+function resetFiles(){
+ var jobs=[];
+ try{if(navigator.serviceWorker)jobs.push(navigator.serviceWorker.getRegistrations().then(function(rs){return Promise.all(rs.map(function(r){return r.unregister()}))}))}catch(e){}
+ try{if(window.caches)jobs.push(caches.keys().then(function(ks){return Promise.all(ks.map(function(k){return caches.delete(k)}))}))}catch(e){}
+ Promise.all(jobs).catch(function(){}).then(function(){location.reload()});
+}
+window.__r2sResetFiles=resetFiles;
+setTimeout(function(){
+ var scr=document.getElementById('screen');if(!scr||scr.children.length)return;
+ var d=document.createElement('div');d.id='r2sBootFail';
+ d.style.cssText='position:fixed;left:16px;right:16px;top:calc(90px + env(safe-area-inset-top));z-index:99999;background:#fff;color:#111;border-radius:16px;padding:18px;font:15px/1.4 -apple-system,system-ui,sans-serif;box-shadow:0 10px 40px rgba(0,0,0,.5)';
+ var esc=function(t){return String(t).replace(/[&<>]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;'}[c]})};
+ d.innerHTML='<b style="font-size:18px">The app did not start</b><p style="margin:8px 0">Tap <b>Fix and reload</b>. It clears the saved app files (not your data) and loads the newest version.</p>'+
+  (window.__r2sNoStorage?'<p style="margin:8px 0">Safari is blocking website storage. Settings &gt; Apps &gt; Safari: turn off <b>Block All Cookies</b>, and don\'t use a Private tab.</p>':'')+
+  '<button id="r2sFix" style="width:100%;padding:14px;border:0;border-radius:12px;background:#e30d17;color:#fff;font-weight:800;font-size:16px">Fix and reload</button>'+
+  (bootErrs.length?'<p style="margin:10px 0 0;font-size:12px;color:#666;word-break:break-word">Details for your coach: '+esc(bootErrs.slice(0,3).join(' | ')).slice(0,400)+'</p>':'');
+ document.body.appendChild(d);d.querySelector('#r2sFix').onclick=resetFiles;
+ if(window.MutationObserver){var mo=new MutationObserver(function(){if(scr.children.length){d.remove();mo.disconnect()}});mo.observe(scr,{childList:true})}
+},15000);
+
 /* ---------- start: pictures first, then the app's scripts in their order ---------- */
 try{if(navigator.storage&&navigator.storage.persist)navigator.storage.persist()}catch(e){}
-openDb().then(loadAll).then(function(){
+capped(openDb(),3000).then(function(){return capped(loadAll(),4000)}).then(function(){
  var list=window.R2S_SCRIPTS||[];
  (function next(i){
   if(i>=list.length){try{document.dispatchEvent(new Event('r2s-ready'))}catch(e){}return}

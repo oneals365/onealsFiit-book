@@ -1,13 +1,18 @@
 // Ripped 2 Shredz iPhone: works offline. The app files are kept on the phone; the page itself
 // is checked online first so a new version arrives on the next open.
-const V='r2s-ios-149-2';
+const V='r2s-ios-149-3';
 const CORE=["./", "index.html", "manifest.json", "styles.css", "gymlib-data.js", "ai.js", "app_v65.js", "appts.js", "assign.js", "awcreate.js", "awedit.js", "coachface.js", "coachinfo.js", "calsync.js", "color.js", "contacts.js", "group.js", "clientlink.js", "gymlib.js", "invsend.js", "ios-late.js", "ios.js", "legible.js", "look.js", "media.js", "noclient.js", "noface.js", "picker.js", "privacy.js", "profile.js", "programs.js", "renpho.js", "sections.js", "simple.js", "subs.js", "sync.js", "wa.js", "wger.js", "yt.js", "assets/apple-touch-icon.png", "assets/chris_home.jpg", "assets/coach_oneals.webp", "assets/chris_trains.webp", "assets/chris_trains_logo.png", "assets/home_bg.jpg", "assets/icon-192.png", "assets/icon-512.png", "assets/logo.png", "assets/oneals_home.jpg", "assets/onealsfiit_logo.png", "assets/ramo_logo.png", "assets/ripped2shredz_logo.png", "assets/shredded_logo.png", "assets/shredz_logo.png", "assets/trainer.webp", "assets/stretches/stretch_01.png", "assets/stretches/stretch_02.png", "assets/stretches/stretch_03.png", "assets/stretches/stretch_04.png", "assets/stretches/stretch_05.png", "assets/stretches/stretch_06.png", "assets/stretches/stretch_07.png", "assets/stretches/stretch_08.png", "assets/stretches/stretch_09.png", "assets/stretches/stretch_10.png", "assets/stretches/stretch_11.png", "assets/stretches/stretch_12.png", "assets/stretches/stretch_13.png", "assets/stretches/stretch_14.png", "assets/stretches/stretch_15.png", "assets/stretches/stretch_16.png", "assets/stretches/stretch_17.png", "assets/stretches/stretch_18.png", "assets/stretches/stretch_19.png", "assets/stretches/stretch_20.png", "assets/stretches/stretch_21.png", "assets/stretches/stretch_22.png", "assets/stretches/stretch_23.png", "assets/stretches/stretch_24.png", "assets/stretches/stretch_25.png", "assets/stretches/stretch_26.png", "assets/stretches/stretch_27.png", "assets/stretches/stretch_28.png", "assets/stretches/stretch_29.png", "assets/stretches/stretch_30.png", "assets/stretches/stretch_31.png", "assets/stretches/stretch_32.png", "images/oneals_fiit_header.png"];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(V).then(c=>Promise.all(CORE.map(u=>c.add(u).catch(()=>{})))).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==V).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
+// Safari refuses a page a service worker answers with a redirected response, so copy it first.
+const plain=x=>x.redirected?x.blob().then(b=>new Response(b,{status:x.status,statusText:x.statusText,headers:x.headers})):Promise.resolve(x);
 self.addEventListener('fetch',e=>{
  const r=e.request;if(r.method!=='GET')return;
  const u=new URL(r.url);if(u.origin!==location.origin)return;
  const page=r.mode==='navigate'||u.pathname.endsWith('/')||u.pathname.endsWith('/index.html');
- if(page){e.respondWith(fetch(r).then(x=>{const c=x.clone();caches.open(V).then(k=>k.put('index.html',c));return x}).catch(()=>caches.match('index.html')));return}
- e.respondWith(caches.match(r,{ignoreSearch:true}).then(hit=>hit||fetch(r).then(x=>{if(x.ok){const c=x.clone();caches.open(V).then(k=>k.put(r,c))}return x})));
+ if(page){e.respondWith(fetch(r).then(plain).then(x=>{if(x.ok){const c=x.clone();caches.open(V).then(k=>k.put('index.html',c))}return x})
+  .catch(()=>caches.match('index.html').then(hit=>hit||fetch(u.href,{cache:'reload'}))));return}
+ // A file asked for with a new ?v= (a new version of that file) is fetched fresh; offline, any saved copy will do.
+ const fresh=()=>fetch(r).then(x=>{if(x.ok){const c=x.clone();caches.open(V).then(k=>k.put(r,c))}return x});
+ e.respondWith(caches.match(r).then(hit=>hit||(u.search?fresh().catch(()=>caches.match(r,{ignoreSearch:true})):caches.match(r,{ignoreSearch:true}).then(h=>h||fresh()))));
 });
