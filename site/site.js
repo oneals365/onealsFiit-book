@@ -2,8 +2,16 @@
 {
   document.documentElement.classList.add('js');
   const tabs = [...document.querySelectorAll('[role=tab]')];
+  const stack = document.querySelector('.stack'), pin = document.createElement('b');
+  pin.className = 'pinned';
+  stack.append(pin);
+  const setPin = () => {
+    const t = stack.querySelector('[aria-selected=true]');
+    pin.style.top = t.offsetTop + t.offsetHeight / 2 - 25 + 'px'; // the picked plate sits 12px up
+  };
   const pick = (tab, focus) => {
-    tabs.forEach(t => {
+    tabs.forEach((t, i) => {
+      t.classList.toggle('up', i <= tabs.indexOf(tab));
       const on = t === tab, panel = document.getElementById(t.getAttribute('aria-controls'));
       t.setAttribute('aria-selected', on);
       t.tabIndex = on ? 0 : -1;
@@ -11,12 +19,13 @@
       panel.setAttribute('role', 'tabpanel');
       panel.setAttribute('aria-labelledby', t.id);
     });
+    setPin();
     if (focus) tab.focus();
   };
   tabs.forEach((t, i) => {
     t.addEventListener('click', () => pick(t));
     t.addEventListener('keydown', e => {
-      const n = { ArrowRight: i + 1, ArrowLeft: i - 1, Home: 0, End: tabs.length - 1 }[e.key];
+      const n = { ArrowDown: i + 1, ArrowUp: i - 1, ArrowRight: i + 1, ArrowLeft: i - 1, Home: 0, End: tabs.length - 1 }[e.key];
       if (n === undefined) return;
       e.preventDefault();
       pick(tabs[(n + tabs.length) % tabs.length], true);
@@ -28,11 +37,13 @@
     const goal = el && el.closest('.goal');
     if (!goal) return;
     pick(document.getElementById('t-' + goal.id.slice(2)));
-    el.scrollIntoView({ inline: 'start' });
+    el.scrollIntoView();
   };
   pick(tabs[0]);
   fromHash();
   addEventListener('hashchange', fromHash);
+  addEventListener('resize', setPin);
+  document.fonts.ready.then(setPin);
 
   const view = document.getElementById('view'), big = view.querySelector('img');
   document.querySelectorAll('.flyer,[data-flyer]').forEach(a => a.addEventListener('click', e => {
