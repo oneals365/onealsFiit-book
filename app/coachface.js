@@ -31,10 +31,7 @@
   // 147.0: O'Neal: "not to appear on my page or any admin page". Coaches and admins
   // (also in See the client view) never get this photo; only a signed-in client does.
   let isClient=false;try{const u=currentAppUser();isClient=!!(u&&u.role==='Client')}catch(e){}
-  if(!isClient){document.querySelectorAll('#screen img.r2s-coachface').forEach(i=>i.remove());
-   // 149.0: noface.js puts the signed-in coach's own photo where trainer.webp was; keep the client card bare for coaches too.
-   document.querySelectorAll('#screen .hero').forEach(hero=>{const eb=hero.querySelector('.eyebrow');if(!eb||!/CLIENT\s*$/i.test(eb.textContent||''))return;
-    hero.querySelectorAll('img').forEach(i=>i.remove());hero.classList.add('hero-noimg')});return}
+  if(!isClient){document.querySelectorAll('#screen img.r2s-coachface').forEach(i=>i.remove());return}
   document.querySelectorAll('#screen .hero').forEach(hero=>{
    const eb=hero.querySelector('.eyebrow');
    if(!eb||!/CLIENT\s*$/i.test(eb.textContent||''))return;
