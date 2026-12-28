@@ -11,7 +11,8 @@ const css=document.createElement('style');css.textContent=`
 .pk-back.on{opacity:1}
 .pk-box{width:min(460px,100%);max-height:78vh;display:flex;flex-direction:column;background:var(--sx-box,#151515);color:var(--sx-text,#fff);border:1px solid var(--sx-line,#2a2a2a);border-radius:26px;overflow:hidden;box-shadow:0 16px 48px rgba(0,0,0,.5);transform:scale(.96);transition:transform .15s}
 .pk-back.on .pk-box{transform:none}
-.pk-title{padding:18px 20px 10px;font-weight:900;font-size:calc(18px * var(--ts,1))}
+.pk-title{padding:18px 20px 10px;font-weight:900;font-size:calc(18px * var(--ts,1));display:flex;align-items:center;justify-content:space-between;gap:10px}
+.pk-x{flex:0 0 40px;width:40px!important;height:40px!important;min-height:0!important;padding:0!important;margin:0!important;border-radius:50%!important;border:1px solid var(--sx-line,#2a2a2a)!important;background:var(--sx-box2,#1d1d1d)!important;color:var(--sx-text,#fff)!important;font-size:18px!important;line-height:1!important;font-weight:700!important}
 .pk-list{overflow:auto;padding:0 10px 10px}
 .pk-group{padding:12px 12px 4px;font-size:calc(13px * var(--ts,1));font-weight:800;color:var(--sx-sub,#999);text-transform:uppercase;letter-spacing:.04em}
 .pk-opt{display:flex!important;align-items:center;justify-content:space-between;gap:12px;width:100%;min-height:54px;padding:10px 12px!important;margin:0 0 4px!important;border:0!important;border-radius:16px!important;background:transparent!important;color:var(--sx-text,#fff)!important;text-align:left;font:inherit;font-size:calc(17px * var(--ts,1))!important;font-weight:600!important}
@@ -37,7 +38,7 @@ function openPicker(sel){
   const add=o=>{if(o.hidden)return;opts.push(o);rows+=`<button type="button" class="pk-opt ${o.selected?'sel':''}" data-pk="${opts.length-1}" ${o.disabled?'disabled':''}><span>${h(o.textContent)}</span><i class="pk-dot"></i></button>`};
   if(ch.tagName==='OPTGROUP'){rows+=`<div class="pk-group">${h(ch.label)}</div>`;Array.from(ch.children).forEach(add)}else if(ch.tagName==='OPTION')add(ch)});
  const back=document.createElement('div');back.className='pk-back';
- back.innerHTML=`<div class="pk-box" role="dialog"><div class="pk-title">${h(titleFor(sel))}</div><div class="pk-list">${rows||'<div class="pk-group">Nothing to choose</div>'}</div></div>`;
+ back.innerHTML=`<div class="pk-box" role="dialog"><div class="pk-title"><span>${h(titleFor(sel))}</span><button type="button" class="pk-x" aria-label="Close" title="Close">✕</button></div><div class="pk-list">${rows||'<div class="pk-group">Nothing to choose</div>'}</div></div>`;
  document.body.appendChild(back);requestAnimationFrame(()=>back.classList.add('on'));
  const s=back.querySelector('.pk-opt.sel');if(s)s.scrollIntoView({block:'center'});
  const close=()=>{back.classList.remove('on');setTimeout(()=>back.remove(),150)};
@@ -45,7 +46,7 @@ function openPicker(sel){
   const b=e.target.closest('.pk-opt');
   if(b){if(b.disabled)return;const o=opts[+b.dataset.pk];const changed=!o.selected;o.selected=true;sel.value=o.value;close();
    if(changed){sel.dispatchEvent(new Event('input',{bubbles:true}));sel.dispatchEvent(new Event('change',{bubbles:true}))}return}
-  if(!e.target.closest('.pk-box'))close()});
+  if(e.target.closest('.pk-x')||!e.target.closest('.pk-box'))close()});
 }
 window.openSelectPicker=openPicker;
 // Stop the phone's own list from opening and show ours.

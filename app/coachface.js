@@ -1,4 +1,5 @@
-/* 144.0: O'Neal: "Client log in should show my face as trainer".
+/* 147.0: shown to signed-in clients only, never on a coach/admin screen.
+   144.0: O'Neal: "Client log in should show my face as trainer".
    The client Home card ("ONEALS FIIT CLIENT / Hi, name / Your coach has your plan ready")
    shows the client's coach: ONEALS FIIT clients see O'Neal's trainer photo
    (assets/coach_oneals.webp, a copy of trainer.webp so noface.js leaves it alone).
@@ -14,6 +15,10 @@
  }
  function fix(){
   if(typeof state!=='object'||!state||(state.screen!=='clientHome'&&state.mode!=='client'))return;
+  // 147.0: O'Neal: "not to appear on my page or any admin page". Coaches and admins
+  // (also in See the client view) never get this photo; only a signed-in client does.
+  let isClient=false;try{const u=currentAppUser();isClient=!!(u&&u.role==='Client')}catch(e){}
+  if(!isClient){document.querySelectorAll('#screen img.r2s-coachface').forEach(i=>i.remove());return}
   document.querySelectorAll('#screen .hero').forEach(hero=>{
    const eb=hero.querySelector('.eyebrow');
    if(!eb||!/CLIENT\s*$/i.test(eb.textContent||''))return;
