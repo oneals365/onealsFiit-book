@@ -1,4 +1,5 @@
-/* 147.0: shown to signed-in clients only, never on a coach/admin screen.
+/* 149.0: no stock photo; the coach's own profile/Google photo (see coachPic).
+   147.0: shown to signed-in clients only, never on a coach/admin screen.
    144.0: O'Neal: "Client log in should show my face as trainer".
    The client Home card ("ONEALS FIIT CLIENT / Hi, name / Your coach has your plan ready")
    shows the client's coach: ONEALS FIIT clients see O'Neal's trainer photo
@@ -7,10 +8,24 @@
    else CHRIS TRAINS' default Home photo; RAMO with no photo shows none. */
 (function(){
  function ws(){try{return (window.onealsSection&&onealsSection())||'main'}catch(e){return 'main'}}
+ // 149.0: O'Neal: "why do we keep seeing that pic, that's not even my Google pic".
+ // The stock trainer photo (coach_oneals.webp) is gone. A client now sees their coach's own picture:
+ // the photo the coach picked on their profile, else the coach's Google photo (both reach the
+ // client's phone with the section's cloud sync), else the Home photo the coach chose with
+ // "Change". With none of those, no photo is shown.
+ function coachUser(w){
+  const us=(state.appUsers||[]).filter(u=>u&&u.role!=='Client'&&((window.r2sWsOfUser?r2sWsOfUser(u):'main')===w));
+  const rank=u=>u.role==='Primary Admin'?0:/Admin/i.test(u.role||'')?1:2;
+  us.sort((a,b)=>rank(a)-rank(b));return us[0]||null;
+ }
+ function photoOf(u){if(!u)return '';const p=((state.profileSetup||{})[u.id])||{};return (p.photoSet&&p.photo)||u.googlePhoto||''}
  function coachPic(){
   const w=ws();
-  if(w==='main')return 'assets/coach_oneals.webp';
-  const own=(typeof state.homeImage==='string'&&state.homeImage.startsWith('data:image')&&state.homeImageWs===w)?state.homeImage:'';
+  // 149.0: a client's phone connected by a coach link gets the coach's photo with its plan (clientlink.js).
+  const card=(state.r2sCoachCard||{})[w];if(card&&card.photo)return card.photo;
+  const mine=photoOf(coachUser(w));
+  if(mine)return mine;
+  const own=(typeof state.homeImage==='string'&&state.homeImage.startsWith('data:image')&&(state.homeImageWs||'main')===w)?state.homeImage:'';
   return own||({chris:'assets/chris_home.jpg'}[w])||'';
  }
  function fix(){
