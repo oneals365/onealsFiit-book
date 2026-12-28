@@ -68,7 +68,7 @@ async function findFree(){
   last=errText(r.code,r.body,'');if([0,401,403].includes(r.code))break}
  throw new Error('None of the free models answered (tried '+tries.join(', ')+'). '+last);
 }
-window.r2sAsk=ask;window.__r2sAiErr=errText;
+window.r2sAsk=ask;window.__r2sAiErr=errText;window.r2sAiHttp=http;
 
 // ---------- what the AI is told ----------
 const COACH='You are an experienced personal trainer and nutrition coach in Barbados helping a coach plan for their clients. '+
