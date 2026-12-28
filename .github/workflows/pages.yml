@@ -21,6 +21,9 @@ jobs:
       - uses: actions/configure-pages@v5
         with:
           enablement: true
+      # The Check-In app rewrites index.html, so its styling is added here on every publish.
+      - name: Style the booking page
+        run: sed -i 's|</head>|<meta name="theme-color" content="#0b0b0b"><link rel="icon" href="site/assets/favicon.svg"><link rel="stylesheet" href="site/booking.css?v=1"></head>|' index.html
       - uses: actions/upload-pages-artifact@v3
         with:
           path: .
