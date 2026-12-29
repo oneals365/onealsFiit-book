@@ -100,36 +100,104 @@ function sliceFor(c,ws){
  return o;
 }
 
+// 150.0: pictures made the plan too big. On Android every flyer, profile and progress photo sits in memory
+// as a full data: picture (media.js only shrinks what is stored), so a client's plan with all the coach's
+// programme flyers went over the server's 2 MB limit and every publish was refused (413) without a word.
+// Now pictures are shrunk before sending, flyers are dropped if it still does not fit, each client's
+// publish has its own status on the client page, and the server is checked so a missing plan is sent again.
+const BUDGET=1800000;
+const fastHash=s=>{let a=0x811c9dc5,b=5381;for(let i=0;i<s.length;i++){const c=s.charCodeAt(i);a=Math.imul(a^c,16777619);b=(Math.imul(b,33)+c)|0}
+ return (a>>>0).toString(36)+(b>>>0).toString(36)+s.length.toString(36)};
+const picKey=s=>s.length+':'+fastHash(s.slice(0,200)+s.slice(-200));
+const isPic=s=>typeof s==='string'&&s.length>12000&&/^data:image\//.test(s);
+const shrunk=new Map();
+function shrinkPic(src,max,q){
+ const k=picKey(src)+'|'+max;if(shrunk.has(k))return Promise.resolve(shrunk.get(k));
+ return new Promise(res=>{let done=false;const fin=v=>{if(done)return;done=true;shrunk.set(k,v);res(v)};
+  try{const im=new Image();im.onload=()=>{try{let w=im.naturalWidth||im.width,hh=im.naturalHeight||im.height;if(!w||!hh){fin('');return}
+    const sc=Math.min(1,max/Math.max(w,hh));const cv=document.createElement('canvas');cv.width=Math.max(1,Math.round(w*sc));cv.height=Math.max(1,Math.round(hh*sc));
+    const g=cv.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,cv.width,cv.height);g.drawImage(im,0,0,cv.width,cv.height);
+    const out=cv.toDataURL('image/jpeg',q);fin(out.length<src.length?out:src)}catch(e){fin('')}};
+   im.onerror=()=>fin('');im.src=src}catch(e){fin('')}
+  setTimeout(()=>fin(''),8000)});
+}
+// Replace every big picture in v (deep copy) with a smaller one; drop=true removes them instead.
+async function slimPics(v,max,q,drop){
+ if(isPic(v))return drop?'':await shrinkPic(v,max,q);
+ if(Array.isArray(v)){const o=[];for(const x of v)o.push(await slimPics(x,max,q,drop));return o}
+ if(v&&typeof v==='object'){const o={};for(const k of Object.keys(v)){if(v[k]!==undefined)o[k]=await slimPics(v[k],max,q,drop)}return o}
+ return v;
+}
+async function buildPlan(c,ws){
+ const raw=sliceFor(c,ws);
+ let body=await slimPics(raw,640,0.72,false);
+ let text=J(Object.assign({},body,{at:0}));let packed=await pack(body);
+ const steps=[
+  b=>slimPics(b,400,0.6,false),
+  async b=>Object.assign({},b,{programs:await slimPics(b.programs,0,0,true)}),
+  async b=>Object.assign({},b,{progressPhotos:Array.isArray(b.progressPhotos)?b.progressPhotos.slice(-3):b.progressPhotos}),
+  async b=>Object.assign({},b,{progressPhotos:[]}),
+  async b=>{const keep={client:b.client&&b.client.photo,coach:b.coach&&b.coach.photo};const o=await slimPics(b,0,0,true);
+   if(o.client)o.client.photo=keep.client||'';if(o.coach)o.coach.photo=keep.coach||'';return o}];
+ for(const st of steps){if(packed.length<=BUDGET)break;body=await st(body);text=J(Object.assign({},body,{at:0}));packed=await pack(body)}
+ return {body,text,packed};
+}
+const STAT_KEY='r2sClStat';
+function stat(n,o){const st=jget(STAT_KEY,{});st[n]=Object.assign({at:Date.now()},o);lsSet(STAT_KEY,J(st));
+ try{const c=(state.clients||[]).find(x=>x&&x.linkToken&&nameOf(x.linkToken)===n);const el=document.getElementById('clLinkStat');if(c&&el&&el.dataset.cid===String(c.id))el.innerHTML=statText(c)}catch(e){}}
+function statText(c){
+ if(!c||!c.linkToken)return '';const s=(jget(STAT_KEY,{}))[nameOf(c.linkToken)];
+ const tm=t=>{try{return new Date(t).toLocaleString([], {month:'short',day:'numeric',hour:'numeric',minute:'2-digit'})}catch(e){return ''}};
+ if(!s)return '⏳ Not sent to their phone yet. Tap "Send plan now".';
+ if(s.busy)return '⏳ Sending their plan…';
+ if(s.ok)return '✅ Their plan is on the server ('+tm(s.okAt||s.at)+')'+(s.note?' · '+h(s.note):'');
+ return '⚠️ Their plan did not send: '+h(s.err||'unknown')+' ('+tm(s.at)+')';
+}
+function why(r){if(!r)return 'no answer';if(r.code===413)return 'too big for the server';if(r.code===401)return 'cloud sync key not accepted (turn Cloud sync off and on again)';
+ if(r.code===0)return String(r.body||'no internet');return 'server said '+r.code}
+
 // ---------- coach side: publish plans, take in clients' changes ----------
-let coachBusy=false;
-async function coachRun(){
- if(coachBusy)return;const cfg=coachCfg();if(!cfg||!isCoach())return;
+let coachBusy=false,coachAgain=false;
+async function coachRun(force){
+ if(coachBusy){if(force)coachAgain=true;return}
+ const cfg=coachCfg();if(!cfg||!isCoach())return;
  const u=me();const ws=sec();if(wsOf(u)!==ws&&!(u.role==='Primary Admin'))return;
  const list=(state.clients||[]).filter(c=>c&&c.linkToken);if(!list.length)return;
  coachBusy=true;let changed=false;
  try{
   const pub=jget(PUB_KEY,{});
+  // What the server really holds (a plan can be missing even when this phone thinks it sent it).
+  let onServer=null;
+  const ls=await req('GET',cfg.url+'/v1/list?prefix=r2sc-',cfg.key);
+  if(ls.code===200){try{onServer={};(JSON.parse(ls.body).items||[]).forEach(i=>onServer[i.name]=i.version)}catch(e){onServer=null}}
   for(const c of list){
    const n=nameOf(c.linkToken);
-   // 1) the client's changes
-   const up=await req('GET',cfg.url+'/v1/blob/r2sc-up-'+n,cfg.key);
-   if(up.code===200){try{const row=JSON.parse(up.body);const seen=pub['u'+n];
-    if(row.version!==seen){const data=await unpack(row.body);if(applyOps(c.id,data&&data.ops||[]))changed=true;pub['u'+n]=row.version}}catch(e){}}
-   // 2) the client's plan, when it changed
-   let body=sliceFor(c,ws);
-   let text=J(Object.assign({},body,{at:0}));
-   if(text.length>1700000){body.progressPhotos=[];text=J(Object.assign({},body,{at:0}))}
-   const sig=sha256hex(text).slice(0,16);
-   if(pub['s'+n]===sig)continue;
-   let ver=pub['v'+n];
-   if(ver==null){const g=await req('GET',cfg.url+'/v1/blob/r2sc-'+n,cfg.key);ver=g.code===200?(JSON.parse(g.body).version||0):0}
-   let r=await req('PUT',cfg.url+'/v1/blob/r2sc-'+n,cfg.key,ver,await pack(body));
-   if(r.code===409){try{ver=JSON.parse(r.body).version||0}catch(e){ver=0}r=await req('PUT',cfg.url+'/v1/blob/r2sc-'+n,cfg.key,ver,await pack(body))}
-   if(r.code===200){try{pub['v'+n]=JSON.parse(r.body).version}catch(e){}pub['s'+n]=sig}
+   try{
+    // 1) the client's changes
+    const upV=onServer?onServer['r2sc-up-'+n]:undefined;
+    if(!onServer||(upV!=null&&upV!==pub['u'+n])){
+     const up=await req('GET',cfg.url+'/v1/blob/r2sc-up-'+n,cfg.key);
+     if(up.code===200){try{const row=JSON.parse(up.body);
+      if(row.version!==pub['u'+n]){const data=await unpack(row.body);if(applyOps(c.id,data&&data.ops||[]))changed=true;pub['u'+n]=row.version}}catch(e){}}}
+    // 2) the client's plan, when it changed or the server lost it
+    if(onServer){const sv=onServer['r2sc-'+n];if(sv==null||sv!==pub['v'+n]){delete pub['s'+n];pub['v'+n]=sv==null?0:sv}}
+    const {text,packed}=await buildPlan(c,ws);
+    const sig=fastHash(text);
+    if(pub['s'+n]===sig&&!force)continue;
+    if(pub['s'+n]===sig&&force&&onServer&&onServer['r2sc-'+n]!=null){stat(n,{ok:true,okAt:Date.now()});continue}
+    stat(n,{busy:true});
+    let ver=pub['v'+n];
+    if(ver==null){const g=await req('GET',cfg.url+'/v1/blob/r2sc-'+n,cfg.key);ver=g.code===200?(JSON.parse(g.body).version||0):0}
+    let r=await req('PUT',cfg.url+'/v1/blob/r2sc-'+n,cfg.key,ver,packed);
+    if(r.code===409){try{ver=JSON.parse(r.body).version||0}catch(e){ver=0}r=await req('PUT',cfg.url+'/v1/blob/r2sc-'+n,cfg.key,ver,packed)}
+    if(r.code===200){try{pub['v'+n]=JSON.parse(r.body).version}catch(e){}pub['s'+n]=sig;lsSet(PUB_KEY,J(pub));stat(n,{ok:true,okAt:Date.now()})}
+    else{delete pub['s'+n];lsSet(PUB_KEY,J(pub));stat(n,{ok:false,err:why(r)})}
+   }catch(e){stat(n,{ok:false,err:String(e&&e.message||e)})}
   }
   lsSet(PUB_KEY,J(pub));
  }finally{coachBusy=false}
  if(changed){try{save()}catch(e){}try{render()}catch(e){}}
+ if(coachAgain){coachAgain=false;setTimeout(()=>coachRun(true),300)}
 }
 function applyOps(cid,ops){
  state.r2sClAcks=state.r2sClAcks||{};const acks=state.r2sClAcks[cid]=state.r2sClAcks[cid]||[];let any=false;
@@ -236,12 +304,20 @@ async function join(tok,quiet){
  lsSet(LINK_KEY,J({tok,url:SERVER,upV:0}));
  if(!old||old.tok!==tok){try{localStorage.removeItem(BASE_KEY);localStorage.removeItem(OPS_KEY)}catch(e){}}
  const res=await clientPull(true);
- if(res==='ok'){setTimeout(()=>{try{render()}catch(e){}},50);toast('Connected to your coach');return true}
- if(res==='none'){if(!quiet)sheet('Almost there','Your coach\'s phone hasn\'t sent your plan yet. Ask your coach to open Ripped 2 Shredz once, then open your link again.');return false}
+ if(res==='ok'){const lk=link();if(lk&&lk.waiting){lk.waiting=false;lsSet(LINK_KEY,J(lk))}setTimeout(()=>{try{render()}catch(e){}},50);toast('Connected to your coach');return true}
+ if(res==='none'){const l=link();if(l){l.waiting=true;lsSet(LINK_KEY,J(l))}startWaiting();
+  if(!quiet){const m=sheet('Almost there','Your coach\'s phone hasn\'t sent your plan yet. Ask your coach to open Ripped 2 Shredz and tap <b>Send plan now</b> on your client page. Keep this screen open: you will be signed in by yourself as soon as it arrives.');m.id='clWaitSheet'}return false}
  if(!quiet)sheet('Could not connect','The link could not be opened ('+h(res)+'). Check your internet and try again.');
  try{localStorage.removeItem(LINK_KEY)}catch(e){}return false;
 }
 window.r2sJoinCoach=join;
+// 150.0: a client whose coach hasn't sent the plan yet keeps trying every 15 s instead of a dead end.
+let waitTimer=null;
+function startWaiting(){if(waitTimer)return;waitTimer=setInterval(async()=>{const l=link();
+ if(!l||!l.waiting||linkedUser()||isCoach()){clearInterval(waitTimer);waitTimer=null;return}
+ const r=await clientPull(true);
+ if(r==='ok'){l.waiting=false;const cur=link();if(cur){cur.waiting=false;lsSet(LINK_KEY,J(cur))}clearInterval(waitTimer);waitTimer=null;
+  const w=document.getElementById('clWaitSheet');if(w)w.remove();const a=document.getElementById('clSheet');if(a)a.remove();toast('Connected to your coach')}},15000)}
 
 // ---------- small UI helpers ----------
 function sheet(title,html,buttons){
@@ -259,19 +335,23 @@ function linkCard(c){
  const has=!!c.linkToken,cfg=coachCfg();
  return `<section class="card" id="clLinkCard"><div class="section-head" style="margin:0 0 6px"><h3 style="margin:0">📲 Client app link</h3></div>
  <div class="sub" style="margin-bottom:10px">${cfg?(has?`${h(String(c.name||'').split(' ')[0])}'s phone gets their workouts, bookings and messages from this link.`:`Send ${h(String(c.name||'this client').split(' ')[0])} a private link. Their phone (iPhone or Android) then shows what you assign, and what they log comes back to you.`):'Turn on Cloud sync first (Menu → Business & Admin → Cloud sync), then send the link.'}</div>
- ${cfg?`<div class="row" style="gap:8px;flex-wrap:wrap"><button class="primary" data-cl-send="${h(c.id)}" style="flex:1">${has?'Send link again':'Send app link'}</button>${has?`<button class="secondary" data-cl-copy="${h(c.id)}">Copy</button><button class="ghost" data-cl-stop="${h(c.id)}">Stop link</button>`:''}</div>`:''}</section>`;
+ ${cfg&&has?`<div class="sub" id="clLinkStat" data-cid="${h(c.id)}" style="margin-bottom:10px">${statText(c)}</div>`:''}
+ ${cfg?`<div class="row" style="gap:8px;flex-wrap:wrap"><button class="primary" data-cl-send="${h(c.id)}" style="flex:1">${has?'Send link again':'Send app link'}</button>${has?`<button class="secondary" data-cl-now="${h(c.id)}">Send plan now</button><button class="secondary" data-cl-copy="${h(c.id)}">Copy</button><button class="ghost" data-cl-stop="${h(c.id)}">Stop link</button>`:''}</div>`:''}</section>`;
 }
 function message(c){const first=String(c.name||'').split(' ')[0]||'there';const url=linkUrl(c.linkToken);
  return `Hi ${first}, here is your Ripped 2 Shredz app link: ${url}\n\niPhone: open it in Safari, then tap Share and Add to Home Screen. If the app asks, tap Client, then "I have a link from my coach" and paste this link.\nAndroid: open Ripped 2 Shredz, tap Client, then "I have a link from my coach" and paste this link.`}
 function ensureToken(c){if(!c.linkToken){c.linkToken=newToken();try{save()}catch(e){}}return c.linkToken}
 function bindCoach(){
  document.querySelectorAll('[data-cl-send]').forEach(b=>{if(b._cl)return;b._cl=1;b.onclick=()=>{const c=client(b.dataset.clSend);if(!c)return;ensureToken(c);
-  setTimeout(coachRun,200);const text=message(c);const n=window.r2sWaNumber?r2sWaNumber(c.phone):'';
+  setTimeout(()=>coachRun(true),200);const text=message(c);const n=window.r2sWaNumber?r2sWaNumber(c.phone):'';
   const m=sheet('Send '+String(c.name||'').split(' ')[0]+' the app link',`Their link:<br><b style="word-break:break-all">${h(linkUrl(c.linkToken))}</b><br><br>Keep it private: anyone with it can see this client's plan.`,
    `${n?'<button class="primary full" id="clWa" style="background:#25D366!important;background-image:none!important;color:#fff!important">Send on WhatsApp</button>':''}<button class="secondary full" id="clShare" style="margin-top:8px">Share or copy</button>`);
   const wa=m.querySelector('#clWa');if(wa)wa.onclick=()=>{openUrl('https://wa.me/'+n+'?text='+encodeURIComponent(text));m.remove()};
   m.querySelector('#clShare').onclick=()=>{if(navigator.share){navigator.share({text}).catch(()=>{})}else copy(text);m.remove()};
   try{render()}catch(e){}}});
+ document.querySelectorAll('[data-cl-now]').forEach(b=>{if(b._cl)return;b._cl=1;b.onclick=async()=>{const c=client(b.dataset.clNow);if(!c||!c.linkToken)return;
+  b.disabled=true;const t=b.textContent;b.textContent='Sending…';stat(nameOf(c.linkToken),{busy:true});await coachRun(true);b.disabled=false;b.textContent=t;
+  const el=document.getElementById('clLinkStat');if(el)el.innerHTML=statText(c);const st=(jget(STAT_KEY,{}))[nameOf(c.linkToken)];toast(st&&st.ok?'Plan sent to their phone':'Plan not sent, see the card')}});
  document.querySelectorAll('[data-cl-copy]').forEach(b=>{if(b._cl)return;b._cl=1;b.onclick=()=>{const c=client(b.dataset.clCopy);if(c&&c.linkToken)copy(linkUrl(c.linkToken))}});
  document.querySelectorAll('[data-cl-stop]').forEach(b=>{if(b._cl)return;b._cl=1;b.onclick=async()=>{const c=client(b.dataset.clStop);if(!c||!c.linkToken)return;
   if(!confirm('Stop this link? Their phone stops getting updates. You can send a new link later.'))return;
@@ -316,7 +396,7 @@ function fromUrl(){const tok=tokenFrom(location.hash)||tokenFrom(location.search
  try{const man=document.querySelector('link[rel="manifest"]');if(man){fetch(man.href).then(r=>r.json()).then(j=>{j.start_url=location.origin+location.pathname+'#c='+tok;j.scope=location.origin+location.pathname;
   man.href=URL.createObjectURL(new Blob([JSON.stringify(j)],{type:'application/manifest+json'}))}).catch(()=>{})}}catch(e){}
  return true}
-setTimeout(()=>{if(!fromUrl())tick()},1500);
+setTimeout(()=>{if(!fromUrl())tick();const l=link();if(l&&l.waiting&&!linkedUser()&&!isCoach())startWaiting()},1500);
 window.addEventListener('hashchange',fromUrl);
 window.r2sClientLinkDebug={sliceFor,applyOps,applySlice,diffOps,baseOf,nameOf,coachRun,clientPull,clientPush};
 })();
