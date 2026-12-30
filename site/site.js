@@ -55,6 +55,10 @@
   }));
   view.addEventListener('click', e => { if (e.target !== big) view.close(); });
 
+  const menu = document.querySelector('.menu');
+  menu.addEventListener('click', e => { if (e.target.closest('a')) menu.open = false; });
+  menu.addEventListener('keydown', e => { if (e.key === 'Escape') { menu.open = false; menu.querySelector('summary').focus(); } });
+
   const bar = document.querySelector('.bar');
   new IntersectionObserver(([x]) => bar.classList.toggle('show', !x.isIntersecting)).observe(document.querySelector('.hero'));
 }
