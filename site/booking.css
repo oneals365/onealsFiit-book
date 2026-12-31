@@ -1,24 +1,24 @@
 /* The look of the booking page. The Check-In app rewrites ../index.html, so the deploy
    workflow links this file into it. Keep everything here in CSS that overrides that page. */
-@font-face{font-family:Plate;font-display:swap;src:url(assets/fonts/bowlby-one-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:Anton;font-display:swap;src:url(assets/fonts/anton-latin-400-normal.woff2) format("woff2")}
 @font-face{font-family:Schibsted;font-weight:400 900;font-display:swap;src:url(assets/fonts/schibsted-grotesk-latin-wght-normal.woff2) format("woff2")}
-html:root{color-scheme:light;--red:#d90f1a;--gold:#ffd400;--bg:#fff;--card:#f0f0f0;--ink:#0b0b0b;--muted:#4a4a4a;--line:#8a8a8a;--soft:#ffd400;--ok:#d90f1a}
+html:root{color-scheme:dark;--red:#d90f1a;--gold:#ffd400;--bg:#000;--card:#262523;--ink:#f5f1e8;--muted:#bdb8ad;--line:#3b3936;--soft:#ffd400;--ok:#d90f1a}
 html,body{font:17px/1.45 Schibsted,system-ui,sans-serif;overflow-x:clip}
 .wrap{max-width:640px;padding:0 20px 170px}
-h1,h2,.day b{font-family:Plate,Impact,sans-serif;font-weight:400}
+h1,h2,.day b{font-family:Anton,Impact,"Arial Narrow",sans-serif;font-weight:400;text-transform:uppercase}
 
-.wrap>header{padding:0 0 34px;background:var(--gold);box-shadow:0 0 0 100vmax var(--gold);clip-path:inset(0 -100vmax)}
-.brand{height:68px;font-size:0;background:url(assets/logo.png) 0 50%/180px auto no-repeat var(--ink);box-shadow:0 0 0 100vmax var(--ink);clip-path:inset(0 -100vmax)}
-h1{font-size:clamp(38px,11vw,56px);line-height:1;margin:32px 0 14px}
-.intro{color:var(--ink);font-size:18px;max-width:32em}
+.wrap>header{padding:0;text-align:center}
+.brand{height:80px;font-size:0;background:url(assets/logo.png) 50% 50%/190px auto no-repeat}
+h1{font-size:clamp(54px,15.5vw,88px);line-height:1.04;margin:18px 0 14px}
+.intro{color:var(--ink);font-size:18px;max-width:32em;margin-inline:auto}
 .meta:empty{display:none}
-h2{font-size:26px;line-height:1.1;margin:44px 0 16px;gap:14px}
-h2 .n{width:38px;height:32px;border-radius:0;background:var(--ink);color:var(--gold);font:800 18px/1 Schibsted,sans-serif;clip-path:polygon(8px 0,100% 0,calc(100% - 8px) 100%,0 100%)}
+h2{font-size:34px;line-height:1.1;margin:44px 0 16px;gap:14px}
+h2 .n{width:38px;height:32px;border-radius:0;background:var(--gold);color:#000;font:800 18px/1 Schibsted,sans-serif;clip-path:polygon(8px 0,100% 0,calc(100% - 8px) 100%,0 100%)}
 
 /* every choice leans like the logo; the shape sits behind the words */
 .opt,.day,.time,.go,.done button{position:relative;isolation:isolate;border:0;border-radius:0;background:none;box-shadow:none;color:var(--ink)}
 .opt::before,.day::before,.time::before,.go::before,.done button::before{content:"";position:absolute;z-index:-1;inset:0;background:var(--b,var(--card));clip-path:polygon(var(--s,12px) 0,100% 0,calc(100% - var(--s,12px)) 100%,0 100%)}
-.opt.on,.day.on,.time.on{--b:var(--gold);background:none;box-shadow:none;color:var(--ink)}
+.opt.on,.day.on,.time.on{--b:var(--gold);background:none;box-shadow:none;color:#000}
 .opt{padding:14px 26px}
 .opt b{font-size:19px;font-weight:800}
 .opt small{font-size:15px;color:inherit}
@@ -27,29 +27,29 @@ h2 .n{width:38px;height:32px;border-radius:0;background:var(--ink);color:var(--g
 .opt.on::after{content:"";position:absolute;right:30px;top:20px;width:9px;height:17px;border:solid var(--red);border-width:0 4px 4px 0;transform:rotate(42deg)}
 .day{flex-basis:76px;padding:12px 0}
 .day small{font-size:15px;color:inherit}.day.on small{color:inherit}
-.day b{font-size:24px;line-height:1.25}
+.day b{font-size:28px;line-height:1.25}
 .days{margin-right:-20px;padding-right:20px}
 .times{grid-template-columns:repeat(3,1fr)}
 .time{min-height:54px;font-weight:800;font-size:18px}
-.time:disabled{opacity:1;color:#6b6b6b}
+.time:disabled{opacity:1;color:#9c978d}
 .empty{font-size:17px;padding:0}
 
 label{font-size:17px;font-weight:700;margin:20px 0 6px}
-input,textarea{background:#fff;border:2px solid var(--ink);border-radius:0;padding:14px}
-input::placeholder,textarea::placeholder{color:#666}
+input,textarea{background:#000;border:2px solid #8d8a84;border-radius:0;padding:14px}
+input::placeholder,textarea::placeholder{color:#9c978d}
 input:focus,textarea:focus{outline:3px solid var(--gold);outline-offset:0;border-color:var(--ink)}
-:is(button,a):focus-visible{outline:3px solid var(--red);outline-offset:3px}
+:is(button,a):focus-visible{outline:3px solid var(--gold);outline-offset:3px}
 footer{font-size:15px;text-align:left}
 
-.bar{background:var(--ink);border:0;padding:12px 20px calc(14px + env(safe-area-inset-bottom))}
+.bar{background:#000;border-top:1px solid var(--line);padding:12px 20px calc(14px + env(safe-area-inset-bottom))}
 .bar .in{max-width:600px}
-.sum{font-size:16px;color:#fff}
+.sum{font-size:16px;color:var(--ink)}
 .go{--b:var(--red);color:#fff;font-weight:800;font-size:18px;min-height:56px;padding:14px 24px}
 .go:disabled{--b:#3a3a3a;background:none;color:#d6d6d6}
 .err{color:var(--gold);font-size:16px}
 .done{text-align:left;padding:44px 0}
-.done h1{font-size:36px!important;margin-top:0}
-.done .tick{margin:0 0 20px;border-radius:0;background:var(--gold);color:var(--ink);clip-path:polygon(12px 0,100% 0,calc(100% - 12px) 100%,0 100%)}
-.done button{--b:var(--ink);color:#fff;font-weight:800;min-height:52px;padding:10px 28px;margin-top:26px}
-@media(hover:hover){.opt:not(.on):hover,.day:not(.on):hover,.time:not(.on,:disabled):hover{--b:#dedede}.go:not(:disabled):hover{--b:#a80912}}
+.done h1{font-size:54px!important;margin-top:0}
+.done .tick{margin:0 0 20px;border-radius:0;background:var(--gold);color:#000;clip-path:polygon(12px 0,100% 0,calc(100% - 12px) 100%,0 100%)}
+.done button{--b:var(--ink);color:#000;font-weight:800;min-height:52px;padding:10px 28px;margin-top:26px}
+@media(hover:hover){.opt:not(.on):hover,.day:not(.on):hover,.time:not(.on,:disabled):hover{--b:#403e3a}.go:not(:disabled):hover{--b:#a80912}}
 @media(min-width:620px){#where{grid-template-columns:1fr 1fr}}
